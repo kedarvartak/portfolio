@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {{> head}}
+  </head>
+  <body>
+    {{> rail}}
+
+    <main class="shell" id="main">
+      <section class="hero" data-section="shitposts">
+        <div class="hero-eyebrow reveal">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="rail-label">short form · unedited</span>
+        </div>
+
+        <h1 class="hero-title reveal" data-reveal-delay="80">Shitposts</h1>
+
+        <p class="hero-lead reveal" data-reveal-delay="200">
+          Notes too short to be writeups. Usually the moment a tool got built, written down before I lost the reason.
+        </p>
+      </section>
+
+      <section class="band" data-section="notes">
+        <div class="entries">
+          <article class="note reveal">
+            <span class="entry-date">may 23 2026</span>
+            <div>
+              <h2 class="note-title">im a father</h2>
+              <div class="note-body">
+                <p>I have 4 kids — Codex 1, Codex 2, Claude Code, and Gemini CLI.</p>
+                <p>
+                  The Codexes have a special knack for development, I love them for that. Claude Code is the smartest
+                  kid I have; it orchestrates all my builds and decides almost everything — my favourite child. Gemini
+                  was a mistake, but it does small UI tasks fine I guess.
+                </p>
+                <p>
+                  I make "use" of all my kids. <strong>Multi Agent Memo</strong> was built as a shared brain between
+                  them, so they know and acknowledge each other's work.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="note reveal">
+            <span class="entry-date">may 22 2026</span>
+            <div>
+              <h2 class="note-title">the frustration of cleaning garbage</h2>
+              <div class="note-body">
+                <p>
+                  A couple of months ago I invested in SanDisk, Seagate, and Western Digital. Thank God I did — storage
+                  has been booming and it is not stopping soon.
+                </p>
+                <p>
+                  Doesn't mean I should keep screenshotting my features to show an LLM what I shipped. That is a mess I
+                  then have to clean up. <strong>Agent Vision</strong> solves exactly this: it connects your IDE to your
+                  browser over the Chrome DevTools Protocol, giving the model your page, your network tab, and your
+                  console logs — the entire deal.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="note reveal">
+            <span class="entry-date">apr 15 2026</span>
+            <div>
+              <h2 class="note-title">the birth of easy sanity</h2>
+              <div class="note-body">
+                <p>
+                  I take complete ownership of the code I write, inside and outside work — which means testing every
+                  single flow, and that takes real time. Plenty of those flows are trivial but still manual, because
+                  everything is browser based.
+                </p>
+                <p>
+                  Hence <strong>Easy Sanity</strong>: an MCP tool you set up in your IDE. You write your test flows in
+                  excruciating detail in plain English, and an agent just pulls them off for you.
+                </p>
+                <p>Keeping shit simple, but useful.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {{> foot}}
+    </main>
+
+    {{> scripts}}
+  </body>
+</html>

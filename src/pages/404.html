@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {{> head}}
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    {{> rail}}
+
+    <main class="shell" id="main">
+      <section class="void" data-section="404">
+        <span class="rail-label">status 404 — no such route</span>
+        <h1 class="hero-title">Dead<br />context.</h1>
+        <p class="hero-lead">
+          Nothing is resident at this address. The pages that do exist are one line up.
+        </p>
+        <p><a class="link" href="/">Back to the start →</a></p>
+      </section>
+
+      {{> foot}}
+    </main>
+
+    {{> scripts}}
+  </body>
+</html>

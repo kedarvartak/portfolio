@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {{> head}}
+  </head>
+  <body>
+    {{> rail}}
+
+    <main class="shell" id="main">
+      <section class="hero" data-section="writing">
+        <div class="hero-eyebrow reveal">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="rail-label">{{writeupCount}} writeups</span>
+        </div>
+
+        <h1 class="hero-title reveal" data-reveal-delay="80">Writing</h1>
+
+        <p class="hero-lead reveal" data-reveal-delay="200">
+          Long-form on agent memory, context windows, prompt structure, and the systems design underneath all of it.
+          Written mostly to force myself to finish an argument.
+        </p>
+      </section>
+
+      <section class="band" data-section="index">
+        <div class="entries">
+          {{writingIndex}}
+        </div>
+      </section>
+
+      {{> foot}}
+    </main>
+
+    {{> scripts}}
+  </body>
+</html>

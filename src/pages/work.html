@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {{> head}}
+  </head>
+  <body>
+    {{> rail}}
+
+    <main class="shell" id="main">
+      <section class="hero" data-section="work">
+        <div class="hero-eyebrow reveal">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="rail-label">5 systems · all open source</span>
+        </div>
+
+        <h1 class="hero-title reveal" data-reveal-delay="80">Work</h1>
+
+        <p class="hero-lead reveal" data-reveal-delay="200">
+          Tooling for the unglamorous parts of agent work: what the model remembers, what it is carrying, what it can
+          see, and whether it broke anything. Every one of these started as a problem in my own workflow.
+        </p>
+      </section>
+
+      <section class="band" data-section="memory">
+        <div class="band-head">
+          <span class="rail-label">Memory &amp; context</span>
+          <h2 class="band-title">What the agent keeps</h2>
+          <p class="band-note">
+            The context window is not memory — it is cache. These three treat it that way.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="pill">Trajectory memoization</span>
+              <span class="card-index">01</span>
+            </div>
+            <h3 class="card-title">Rote</h3>
+            <p class="card-body">
+              An agent can solve the same class of task twice and pay almost the full discovery cost both times. Rote
+              records a successful run at the tool boundary, turns the essential procedure into a parameterized and
+              assertion-gated playbook, and replays it with deterministic control flow — with scoped repair and a
+              full-agent fallback when the environment has moved.
+            </p>
+            <div class="card-specs">
+              <span class="card-spec">tool-boundary recorder</span>
+              <span class="card-spec">typed step DAG</span>
+              <span class="card-spec">environment fingerprint</span>
+              <span class="card-spec">repair ladder</span>
+            </div>
+            <div class="card-links">
+              <a class="link" href="/writing/rote-trajectory-memoization/">Technical writeup →</a>
+              <a class="link" href="https://github.com/kedarvartak/rote" target="_blank" rel="noopener noreferrer">GitHub →</a>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="pill">Context inspector</span>
+              <span class="card-index">02</span>
+            </div>
+            <h3 class="card-title">Glassbox</h3>
+            <p class="card-body">
+              Coding agents expose the conversation but not the shape of the context window. After a long session the
+              model may still be carrying deleted files, superseded reads, and byte-identical duplicates. Glassbox
+              reconstructs what is resident, proves which parts are dead, and writes a cleaned sibling session you can
+              resume — without touching the original.
+            </p>
+            <div class="card-specs">
+              <span class="card-spec">token attribution</span>
+              <span class="card-spec">provable dead context</span>
+              <span class="card-spec">validated lossless fork</span>
+              <span class="card-spec">read-only</span>
+            </div>
+            <div class="card-links">
+              <a class="link" href="/writing/glassbox-agent-context/">Technical writeup →</a>
+              <a class="link" href="https://github.com/kedarvartak/glassbox" target="_blank" rel="noopener noreferrer">GitHub →</a>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="pill">Shared memory MCP</span>
+              <span class="card-index">03</span>
+            </div>
+            <h3 class="card-title">Multi Agent Memo</h3>
+            <p class="card-body">
+              I run Claude Code, Codex, and Gemini CLI on the same repo. Each one starts cold and none of them know what
+              the others did. Memo keeps one append-only source of truth in the repo so every agent picks up mid-thought
+              instead of re-deriving the project from scratch.
+            </p>
+            <div class="card-specs">
+              <span class="card-spec">no cold starts</span>
+              <span class="card-spec">append-only AGENTS.md</span>
+              <span class="card-spec">multi-CLI</span>
+            </div>
+            <div class="card-links">
+              <a class="link" href="https://github.com/kedarvartak/multi-agent-memo" target="_blank" rel="noopener noreferrer">GitHub →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="band" data-section="senses">
+        <div class="band-head">
+          <span class="rail-label">Eyes &amp; hands</span>
+          <h2 class="band-title">What the agent can reach</h2>
+          <p class="band-note">Both of these exist because I was doing the work manually and got tired of it.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="pill">Browser QA agent</span>
+              <span class="card-index">04</span>
+            </div>
+            <h3 class="card-title">Easy Sanity</h3>
+            <p class="card-body">
+              A persistent QA partner for browser-based products. You describe a flow in plain English, in as much
+              detail as you like, and the agent walks it — asserting along the way and capturing evidence. It patrols
+              the journeys that matter so regressions surface before they cost the team a day.
+            </p>
+            <div class="card-specs">
+              <span class="card-spec">plain-English flows</span>
+              <span class="card-spec">explicit assertions</span>
+              <span class="card-spec">screenshot evidence</span>
+              <span class="card-spec">reusable tasks</span>
+            </div>
+            <div class="card-links">
+              <a class="link" href="https://github.com/kedarvartak/easy-sanity" target="_blank" rel="noopener noreferrer">GitHub →</a>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="pill">Browser-first MCP</span>
+              <span class="card-index">05</span>
+            </div>
+            <h3 class="card-title">Agent Vision</h3>
+            <p class="card-body">
+              Stop screenshotting your own features to show them to a model. Agent Vision connects an IDE to a live
+              Chrome or Brave tab over the DevTools Protocol — screenshots, structured page data, network activity, and
+              console logs, on demand.
+            </p>
+            <div class="card-specs">
+              <span class="card-spec">DevTools Protocol</span>
+              <span class="card-spec">live tab access</span>
+              <span class="card-spec">structured page data</span>
+            </div>
+            <div class="card-links">
+              <a class="link" href="https://github.com/kedarvartak/agent-vision" target="_blank" rel="noopener noreferrer">GitHub →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {{> foot}}
+    </main>
+
+    {{> scripts}}
+  </body>
+</html>

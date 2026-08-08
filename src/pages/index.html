@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {{> head}}
+  </head>
+  <body>
+    {{> rail}}
+
+    <main class="shell" id="main">
+      <!-- ---------------- Hero ---------------- -->
+      <section class="hero" data-section="intro">
+        <div class="hero-eyebrow reveal">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="rail-label">Software engineer · Loopr.ai · Pune</span>
+        </div>
+
+        <h1 class="hero-title reveal" data-reveal-delay="80">
+          Agents forget.<br />I build the parts<br />that <em>remember</em>.
+        </h1>
+
+        <p class="hero-lead reveal" data-reveal-delay="200">
+          My work sits under the model rather than on top of it: memory that survives a session,
+          context you can actually inspect, and tooling that keeps long agent runs honest.
+        </p>
+
+        <div class="hero-specs reveal" data-reveal-delay="320">
+          <div class="hero-spec">
+            <span class="rail-label">Position</span>
+            <span class="hero-spec-value">
+              SWE at
+              <a class="link" href="https://www.loopr.ai" target="_blank" rel="noopener noreferrer">Loopr.ai</a>
+            </span>
+          </div>
+          <div class="hero-spec">
+            <span class="rail-label">Domain</span>
+            <span class="hero-spec-value">Agent memory, context, tooling</span>
+          </div>
+          <div class="hero-spec">
+            <span class="rail-label">Shipped</span>
+            <span class="hero-spec-value">5 systems · {{writeupCount}} writeups</span>
+          </div>
+          <div class="hero-spec">
+            <span class="rail-label">Mode</span>
+            <span class="hero-spec-value">Generalist, not specialist</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------------- Now ---------------- -->
+      <section class="band" data-section="now">
+        <div class="band-head">
+          <span class="rail-label">01 — readout</span>
+          <h2 class="band-title">Where things stand</h2>
+          <p class="band-note">The current state of the machine, kept short.</p>
+        </div>
+
+        <div class="spec-list">
+          <div class="spec-row reveal">
+            <span class="spec-key">Current</span>
+            <p class="spec-value">
+              Software engineer at
+              <a class="link" href="https://www.loopr.ai" target="_blank" rel="noopener noreferrer">Loopr.ai</a>,
+              working on hard engineering problems and staying close to what is actually changing in the field.
+            </p>
+          </div>
+          <div class="spec-row reveal">
+            <span class="spec-key">Focus</span>
+            <p class="spec-value">
+              AI infrastructure, memory, and tooling — systems that make my own work faster and compound over time.
+            </p>
+          </div>
+          <div class="spec-row reveal">
+            <span class="spec-key">Building</span>
+            <p class="spec-value">
+              <a class="link" href="https://github.com/kedarvartak/rote" target="_blank" rel="noopener noreferrer">Rote</a>,
+              <a class="link" href="https://github.com/kedarvartak/glassbox" target="_blank" rel="noopener noreferrer">Glassbox</a>,
+              and
+              <a class="link" href="https://github.com/kedarvartak/easy-sanity" target="_blank" rel="noopener noreferrer">Easy Sanity</a>.
+              <a class="link" href="/work/">All five systems →</a>
+            </p>
+          </div>
+          <div class="spec-row reveal">
+            <span class="spec-key">This year</span>
+            <p class="spec-value">
+              Add one new skill to my
+              <a class="link" href="https://github.com/kedarvartak" target="_blank" rel="noopener noreferrer">brain.md</a>
+              every week, and get a side-hustle earning before it ends.
+            </p>
+          </div>
+          <div class="spec-row reveal">
+            <span class="spec-key">Background</span>
+            <p class="spec-value">
+              AI Engineering,
+              <a class="link" href="https://www.vit.edu/" target="_blank" rel="noopener noreferrer">VIT Pune</a>.
+            </p>
+          </div>
+          <div class="spec-row reveal">
+            <span class="spec-key">Off-hours</span>
+            <p class="spec-value">Bench 210 lbs. Train 365 days a year. Aura farming.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------------- Systems ---------------- -->
+      <section class="band" data-section="systems">
+        <div class="band-head">
+          <span class="rail-label">02 — systems</span>
+          <h2 class="band-title">Things I have built</h2>
+          <p class="band-note">
+            Agent infrastructure, mostly. Each one exists because I hit the problem myself first.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="pill">Trajectory memoization</span>
+              <span class="card-index">01</span>
+            </div>
+            <h3 class="card-title">Rote</h3>
+            <p class="card-body">
+              Records how an agent completed a task, turns the essential procedure into a parameterized step DAG,
+              and replays it without an LLM planner in the control loop.
+            </p>
+            <div class="card-specs">
+              <span class="card-spec">record → replay</span>
+              <span class="card-spec">assertion-gated</span>
+              <span class="card-spec">MCP boundary</span>
+            </div>
+            <div class="card-links">
+              <a class="link" href="/writing/rote-trajectory-memoization/">Writeup →</a>
+              <a class="link" href="https://github.com/kedarvartak/rote" target="_blank" rel="noopener noreferrer">GitHub →</a>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="pill">Context inspector</span>
+              <span class="card-index">02</span>
+            </div>
+            <h3 class="card-title">Glassbox</h3>
+            <p class="card-body">
+              Shows what a coding agent is actually carrying — stale reads, deleted files, byte-identical duplicates —
+              then writes a cleaned sibling session you can resume. It removes facts, never meaning.
+            </p>
+            <div class="card-specs">
+              <span class="card-spec">context x-ray</span>
+              <span class="card-spec">lossless fork</span>
+              <span class="card-spec">local-first</span>
+            </div>
+            <div class="card-links">
+              <a class="link" href="/writing/glassbox-agent-context/">Writeup →</a>
+              <a class="link" href="https://github.com/kedarvartak/glassbox" target="_blank" rel="noopener noreferrer">GitHub →</a>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="pill">Browser QA agent</span>
+              <span class="card-index">03</span>
+            </div>
+            <h3 class="card-title">Easy Sanity</h3>
+            <p class="card-body">
+              Write a test flow in plain English; an agent walks the browser and does it. Built because I own every
+              flow I ship and checking them by hand does not scale.
+            </p>
+            <div class="card-specs">
+              <span class="card-spec">plain-English flows</span>
+              <span class="card-spec">repeatable</span>
+              <span class="card-spec">catches regressions</span>
+            </div>
+            <div class="card-links">
+              <a class="link" href="https://github.com/kedarvartak/easy-sanity" target="_blank" rel="noopener noreferrer">GitHub →</a>
+              <a class="link" href="/work/">All systems →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ---------------- Writing ---------------- -->
+      <section class="band" data-section="writing">
+        <div class="band-head">
+          <span class="rail-label">03 — writing</span>
+          <h2 class="band-title">Recent writeups</h2>
+          <p class="band-note">Longer arguments about agent memory and how software should behave under pressure.</p>
+        </div>
+
+        <div class="entries">
+          {{writingRecent}}
+        </div>
+
+        <p class="band-more"><a class="link" href="/writing/">All {{writeupCount}} writeups →</a></p>
+      </section>
+
+      {{> foot}}
+    </main>
+
+    {{> scripts}}
+  </body>
+</html>
