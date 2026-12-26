@@ -1,142 +1,111 @@
-/* ==================================================================
-   Context strip + scroll behaviour.
-   ------------------------------------------------------------------
-   The strip is a live map of the page's own context: one cell per
-   section. Cells you have read compact and dim; the cell you are in
-   burns amber. Clicking a cell jumps to that section.
-   ================================================================== */
+/* Theme toggle, hover chips, and Mermaid diagrams. */
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const root = document.documentElement
 
-/* ---------- Context strip --------------------------------------- */
+/* ---------- Theme toggle ---------------------------------------- */
 
-function initContextStrip() {
-  const cellHost = document.querySelector('[data-strip-cells]')
-  const readout = document.querySelector('[data-strip-readout]')
-  const nameLabel = document.querySelector('[data-strip-name]')
-  if (!cellHost) return
+const toggle = document.querySelector('.theme-toggle-btn')
 
-  const sections = Array.from(document.querySelectorAll('[data-section]'))
-  if (!sections.length) {
-    cellHost.closest('.strip')?.remove()
-    return
-  }
-
-  const cells = sections.map((section, index) => {
-    const label = section.dataset.section
-    const cell = document.createElement('button')
-    cell.type = 'button'
-    cell.className = 'strip-cell'
-    cell.title = label
-    cell.setAttribute('aria-label', `Jump to ${label}`)
-    cell.addEventListener('click', () => {
-      section.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
-    })
-    cellHost.appendChild(cell)
-    return { cell, section, label, index }
-  })
-
-  // Percentage of the document actually consumed, not just scrolled past.
-  const readProgress = () => {
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight
-    if (scrollable <= 0) return 1
-    return Math.min(1, Math.max(0, window.scrollY / scrollable))
-  }
-
-  let frame = 0
-  const update = () => {
-    frame = 0
-    const anchor = window.scrollY + window.innerHeight * 0.35
-
-    // The current section is the last one whose top the anchor has crossed.
-    let currentIndex = 0
-    cells.forEach(({ section }, index) => {
-      if (section.offsetTop <= anchor) currentIndex = index
-    })
-
-    cells.forEach(({ cell }, index) => {
-      cell.classList.toggle('is-passed', index < currentIndex)
-      cell.classList.toggle('is-current', index === currentIndex)
-    })
-
-    if (readout) readout.innerHTML = `ctx <b>${String(Math.round(readProgress() * 100)).padStart(2, '0')}%</b>`
-    if (nameLabel) nameLabel.textContent = cells[currentIndex].label
-  }
-
-  const schedule = () => {
-    if (!frame) frame = requestAnimationFrame(update)
-  }
-
-  window.addEventListener('scroll', schedule, { passive: true })
-  window.addEventListener('resize', schedule)
-  update()
+function labelToggle() {
+  toggle.textContent = root.dataset.theme === 'light' ? 'dark' : 'light'
 }
 
-/* ---------- Reveal on scroll ------------------------------------ */
-
-function initReveal() {
-  const targets = document.querySelectorAll('.reveal')
-  if (!targets.length) return
-
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    targets.forEach((el) => el.classList.add('is-in'))
-    return
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return
-        // Stagger siblings so a group lands as one gesture, not a scatter.
-        const delay = Number(entry.target.dataset.revealDelay || 0)
-        setTimeout(() => entry.target.classList.add('is-in'), delay)
-        observer.unobserve(entry.target)
-      })
-    },
-    { rootMargin: '0px 0px -12% 0px', threshold: 0.05 }
-  )
-
-  targets.forEach((el, index) => {
-    if (!el.dataset.revealDelay) {
-      const siblingIndex = Array.from(el.parentElement?.children || []).indexOf(el)
-      el.dataset.revealDelay = String(Math.min(siblingIndex, 5) * 60)
+if (toggle) {
+  labelToggle()
+  toggle.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light'
+    root.dataset.theme = next
+    labelToggle()
+    try {
+      localStorage.setItem('portfolio-theme', next)
+    } catch {
+      /* Storage is blocked. The choice lasts for this page only. */
     }
-    observer.observe(el)
-    void index
+    if (window.posthog?.__loaded) window.posthog.capture('theme_toggled', { theme: next })
   })
 }
 
-/* ---------- Writeup outline ------------------------------------- */
+/* ---------- Hover chips: a label that follows the cursor --------- */
 
-function initOutline() {
-  const links = Array.from(document.querySelectorAll('.doc-outline a'))
-  if (!links.length) return
+document.querySelectorAll('.cursor-chip').forEach((chip) => {
+  const host = chip.parentElement
 
-  const headings = links
-    .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
-    .filter(Boolean)
-
-  let frame = 0
-  const update = () => {
-    frame = 0
-    const anchor = window.scrollY + window.innerHeight * 0.3
-    let currentIndex = 0
-    headings.forEach((heading, index) => {
-      if (heading.offsetTop <= anchor) currentIndex = index
-    })
-    links.forEach((link, index) => link.classList.toggle('is-current', index === currentIndex))
+  const follow = (event) => {
+    let x = event.clientX
+    let y = event.clientY
+    const rect = chip.getBoundingClientRect()
+    if (x + rect.width + 20 > window.innerWidth) x -= rect.width + 20
+    if (y + rect.height + 20 > window.innerHeight) y -= rect.height + 20
+    chip.style.left = `${x}px`
+    chip.style.top = `${y}px`
   }
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!frame) frame = requestAnimationFrame(update)
-    },
-    { passive: true }
-  )
-  update()
+  host.addEventListener('mouseenter', () => {
+    chip.classList.add('cursor-chip-active')
+    window.addEventListener('mousemove', follow)
+  })
+  host.addEventListener('mouseleave', () => {
+    chip.classList.remove('cursor-chip-active')
+    window.removeEventListener('mousemove', follow)
+  })
+})
+
+/* ---------- Mermaid, loaded only on pages with a diagram --------- */
+
+const diagrams = document.querySelectorAll('[data-mermaid]')
+
+function loadMermaid() {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script')
+    script.src = 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js'
+    script.onload = resolve
+    script.onerror = () => reject(new Error('Failed to load Mermaid.'))
+    document.head.appendChild(script)
+  })
 }
 
-initContextStrip()
-initReveal()
-initOutline()
+function showSource(shell) {
+  const pre = document.createElement('pre')
+  const code = document.createElement('code')
+  pre.className = 'markdown-code-block'
+  code.textContent = shell.dataset.mermaid
+  pre.appendChild(code)
+  shell.replaceWith(pre)
+}
+
+async function renderDiagrams() {
+  try {
+    await loadMermaid()
+  } catch {
+    diagrams.forEach(showSource)
+    return
+  }
+
+  const isDark = root.dataset.theme === 'dark'
+  window.mermaid.initialize({
+    startOnLoad: false,
+    theme: 'base',
+    themeVariables: {
+      background: 'transparent',
+      primaryColor: isDark ? '#18181b' : '#f4f4f5',
+      primaryTextColor: isDark ? '#f4f4f5' : '#09090b',
+      primaryBorderColor: isDark ? '#3f3f46' : '#27272a',
+      lineColor: isDark ? '#a1a1aa' : '#52525b',
+      secondaryColor: isDark ? '#09090b' : '#fafafa',
+      tertiaryColor: isDark ? '#18181b' : '#ffffff',
+      fontFamily: 'Victor Mono, monospace',
+    },
+  })
+
+  for (const [index, shell] of [...diagrams].entries()) {
+    try {
+      const { svg } = await window.mermaid.render(`mermaid-${index}`, shell.dataset.mermaid)
+      shell.innerHTML = svg
+    } catch {
+      showSource(shell)
+    }
+  }
+  document.dispatchEvent(new CustomEvent('contentchange'))
+}
+
+if (diagrams.length) renderDiagrams()

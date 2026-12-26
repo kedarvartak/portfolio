@@ -1,198 +1,65 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     {{> head}}
   </head>
   <body>
-    {{> rail}}
-
-    <main class="shell" id="main">
-      <!-- ---------------- Hero ---------------- -->
-      <section class="hero" data-section="intro">
-        <div class="hero-eyebrow reveal">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span class="rail-label">Software engineer · Loopr.ai · Pune</span>
-        </div>
-
-        <h1 class="hero-title reveal" data-reveal-delay="80">
-          Agents forget.<br />I build the parts<br />that <em>remember</em>.
-        </h1>
-
-        <p class="hero-lead reveal" data-reveal-delay="200">
-          My work sits under the model rather than on top of it: memory that survives a session,
-          context you can actually inspect, and tooling that keeps long agent runs honest.
-        </p>
-
-        <div class="hero-specs reveal" data-reveal-delay="320">
-          <div class="hero-spec">
-            <span class="rail-label">Position</span>
-            <span class="hero-spec-value">
-              SWE at
-              <a class="link" href="https://www.loopr.ai" target="_blank" rel="noopener noreferrer">Loopr.ai</a>
-            </span>
+    <main class="split-shell">
+      <div class="split-container">
+        <aside class="split-sidebar">
+          {{nav}}
+          <div class="home-intro-sidebar">
+            <img src="/img.jpeg" alt="Kedar Vartak" class="home-profile-img" />
+            <h1 class="home-title">Kedar Vartak</h1>
+            <p class="home-lead">I build software with a bias toward practical systems, clean execution, and tools that compound over time.</p>
           </div>
-          <div class="hero-spec">
-            <span class="rail-label">Domain</span>
-            <span class="hero-spec-value">Agent memory, context, tooling</span>
+        </aside>
+        <section class="split-main">
+          <div class="home-intro">
+            <p class="home-paragraph">I’m a founding engineer at <a href="https://getdrive.ai/" target="_blank" rel="noopener noreferrer" class="inline-link">Drive&nbsp;AI</a>, where I focus on making our systems agentic. I was the fourth hire, before we had any funding, and I’m building the platform from the ground up. I’ve always believed these early years are for hustle, and Drive AI gave me the chance to do exactly that.</p>
+            <p class="home-paragraph">Most people would stop there. I didn’t. I’m also the founder of <a href="https://getjimmy.si/" target="_blank" rel="noopener noreferrer" class="inline-link">Jimmy</a>, which I expect to solve the biggest problem fitness coaches are facing right now.</p>
+            <p class="home-paragraph">Outside of those two, I mostly work on AI tooling, memory and harnesses. I like hard engineering problems and keeping up with new tech, so my short-term goal is to add a new skill to my <a href="https://github.com/kedarvartak" target="_blank" rel="noopener noreferrer" class="inline-link">brain.md</a> every single week.</p>
+            <p class="home-paragraph">I also run and work out a lot. I bench 210 lbs.</p>
           </div>
-          <div class="hero-spec">
-            <span class="rail-label">Shipped</span>
-            <span class="hero-spec-value">5 systems · {{writeupCount}} writeups</span>
+          <div class="home-section">
+            <h2 class="home-section-title">Highlights</h2>
+            <ul class="home-highlights-list">
+              <li class="home-highlight-item">
+                <span class="home-highlight-label">Work</span>
+                <div class="home-highlight-content">Founding Engineer at <a href="https://getdrive.ai/" target="_blank" rel="noopener noreferrer" class="inline-link">Drive&nbsp;AI</a>,<br>Founder of <a href="https://getjimmy.si/" target="_blank" rel="noopener noreferrer" class="inline-link">Jimmy</a>,<br>Previously at <a href="https://www.loopr.ai" target="_blank" rel="noopener noreferrer" class="inline-link">Loopr.ai</a></div>
+              </li>
+              <li class="home-highlight-item">
+                <span class="home-highlight-label">Focus</span>
+                <div class="home-highlight-content">AI systems that make my everyday work easier and faster.</div>
+              </li>
+              <li class="home-highlight-item">
+                <span class="home-highlight-label">BUILDS</span>
+                <div class="home-highlight-content"><span class="inline-block"><a href="https://github.com/kedarvartak/rote" target="_blank" rel="noopener noreferrer" class="inline-link">Rote</a><div class="cursor-chip" style="left: 0; top: 0">memoize successful agent trajectories and replay them as assertion-gated procedures</div></span>, <span class="inline-block"><a href="https://github.com/kedarvartak/glassbox" target="_blank" rel="noopener noreferrer" class="inline-link">Glassbox</a><div class="cursor-chip" style="left: 0; top: 0">inspect and losslessly clean the context carried by coding agents</div></span>.</div>
+              </li>
+              <li class="home-highlight-item">
+                <span class="home-highlight-label">Background</span>
+                <div class="home-highlight-content">BTECH AI from <a href="https://www.vit.edu/" target="_blank" rel="noopener noreferrer" class="inline-link">VIT, Pune</a>.</div>
+              </li>
+            </ul>
           </div>
-          <div class="hero-spec">
-            <span class="rail-label">Mode</span>
-            <span class="hero-spec-value">Generalist, not specialist</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ---------------- Now ---------------- -->
-      <section class="band" data-section="now">
-        <div class="band-head">
-          <span class="rail-label">01 — readout</span>
-          <h2 class="band-title">Where things stand</h2>
-          <p class="band-note">The current state of the machine, kept short.</p>
-        </div>
-
-        <div class="spec-list">
-          <div class="spec-row reveal">
-            <span class="spec-key">Current</span>
-            <p class="spec-value">
-              Software engineer at
-              <a class="link" href="https://www.loopr.ai" target="_blank" rel="noopener noreferrer">Loopr.ai</a>,
-              working on hard engineering problems and staying close to what is actually changing in the field.
-            </p>
-          </div>
-          <div class="spec-row reveal">
-            <span class="spec-key">Focus</span>
-            <p class="spec-value">
-              AI infrastructure, memory, and tooling — systems that make my own work faster and compound over time.
-            </p>
-          </div>
-          <div class="spec-row reveal">
-            <span class="spec-key">Building</span>
-            <p class="spec-value">
-              <a class="link" href="https://github.com/kedarvartak/rote" target="_blank" rel="noopener noreferrer">Rote</a>,
-              <a class="link" href="https://github.com/kedarvartak/glassbox" target="_blank" rel="noopener noreferrer">Glassbox</a>,
-              and
-              <a class="link" href="https://github.com/kedarvartak/easy-sanity" target="_blank" rel="noopener noreferrer">Easy Sanity</a>.
-              <a class="link" href="/work/">All five systems →</a>
-            </p>
-          </div>
-          <div class="spec-row reveal">
-            <span class="spec-key">This year</span>
-            <p class="spec-value">
-              Add one new skill to my
-              <a class="link" href="https://github.com/kedarvartak" target="_blank" rel="noopener noreferrer">brain.md</a>
-              every week, and get a side-hustle earning before it ends.
-            </p>
-          </div>
-          <div class="spec-row reveal">
-            <span class="spec-key">Background</span>
-            <p class="spec-value">
-              AI Engineering,
-              <a class="link" href="https://www.vit.edu/" target="_blank" rel="noopener noreferrer">VIT Pune</a>.
-            </p>
-          </div>
-          <div class="spec-row reveal">
-            <span class="spec-key">Off-hours</span>
-            <p class="spec-value">Bench 210 lbs. Train 365 days a year. Aura farming.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ---------------- Systems ---------------- -->
-      <section class="band" data-section="systems">
-        <div class="band-head">
-          <span class="rail-label">02 — systems</span>
-          <h2 class="band-title">Things I have built</h2>
-          <p class="band-note">
-            Agent infrastructure, mostly. Each one exists because I hit the problem myself first.
-          </p>
-        </div>
-
-        <div class="cards">
-          <article class="card reveal">
-            <div class="card-top">
-              <span class="pill">Trajectory memoization</span>
-              <span class="card-index">01</span>
+          <footer class="home-footer">
+            <div class="home-footer-links">
+              <a href="mailto:kedarvartak01@gmail.com" class="social-link" aria-label="Email" title="Email">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.25 4.5h19.5c.3 0 .58.09.82.24L12 13.02 1.43 4.74c.24-.15.52-.24.82-.24ZM.75 6.1v11.9c0 .83.67 1.5 1.5 1.5h19.5c.83 0 1.5-.67 1.5-1.5V6.1l-10.6 8.3a1.05 1.05 0 0 1-1.3 0L.75 6.1Z" /></svg>
+              </a>
+              <a href="https://github.com/kedarvartak" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub" title="GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+              </a>
+              <a href="https://linkedin.com/in/kedar-vartak20" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn" title="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
+              </a>
+              <a href="https://x.com/kdrvrtk" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X" title="X">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" /></svg>
+              </a>
             </div>
-            <h3 class="card-title">Rote</h3>
-            <p class="card-body">
-              Records how an agent completed a task, turns the essential procedure into a parameterized step DAG,
-              and replays it without an LLM planner in the control loop.
-            </p>
-            <div class="card-specs">
-              <span class="card-spec">record → replay</span>
-              <span class="card-spec">assertion-gated</span>
-              <span class="card-spec">MCP boundary</span>
-            </div>
-            <div class="card-links">
-              <a class="link" href="/writing/rote-trajectory-memoization/">Writeup →</a>
-              <a class="link" href="https://github.com/kedarvartak/rote" target="_blank" rel="noopener noreferrer">GitHub →</a>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-top">
-              <span class="pill">Context inspector</span>
-              <span class="card-index">02</span>
-            </div>
-            <h3 class="card-title">Glassbox</h3>
-            <p class="card-body">
-              Shows what a coding agent is actually carrying — stale reads, deleted files, byte-identical duplicates —
-              then writes a cleaned sibling session you can resume. It removes facts, never meaning.
-            </p>
-            <div class="card-specs">
-              <span class="card-spec">context x-ray</span>
-              <span class="card-spec">lossless fork</span>
-              <span class="card-spec">local-first</span>
-            </div>
-            <div class="card-links">
-              <a class="link" href="/writing/glassbox-agent-context/">Writeup →</a>
-              <a class="link" href="https://github.com/kedarvartak/glassbox" target="_blank" rel="noopener noreferrer">GitHub →</a>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-top">
-              <span class="pill">Browser QA agent</span>
-              <span class="card-index">03</span>
-            </div>
-            <h3 class="card-title">Easy Sanity</h3>
-            <p class="card-body">
-              Write a test flow in plain English; an agent walks the browser and does it. Built because I own every
-              flow I ship and checking them by hand does not scale.
-            </p>
-            <div class="card-specs">
-              <span class="card-spec">plain-English flows</span>
-              <span class="card-spec">repeatable</span>
-              <span class="card-spec">catches regressions</span>
-            </div>
-            <div class="card-links">
-              <a class="link" href="https://github.com/kedarvartak/easy-sanity" target="_blank" rel="noopener noreferrer">GitHub →</a>
-              <a class="link" href="/work/">All systems →</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- ---------------- Writing ---------------- -->
-      <section class="band" data-section="writing">
-        <div class="band-head">
-          <span class="rail-label">03 — writing</span>
-          <h2 class="band-title">Recent writeups</h2>
-          <p class="band-note">Longer arguments about agent memory and how software should behave under pressure.</p>
-        </div>
-
-        <div class="entries">
-          {{writingRecent}}
-        </div>
-
-        <p class="band-more"><a class="link" href="/writing/">All {{writeupCount}} writeups →</a></p>
-      </section>
-
-      {{> foot}}
+          </footer>
+        </section>
+      </div>
     </main>
 
     {{> scripts}}

@@ -2,26 +2,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{{title}}</title>
     <meta name="description" content="{{description}}" />
-    <link rel="canonical" href="{{canonical}}" />
     <meta name="author" content="Kedar Vartak" />
-    <meta name="theme-color" content="#0e1216" />
-
-    <meta property="og:type" content="website" />
+    <meta name="keywords" content="Kedar Vartak,entrepreneur,founder,engineer,developer,startup" />
+    <meta name="creator" content="Kedar Vartak" />
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
+    <meta property="og:title" content="Kedar Vartak" />
+    <meta property="og:description" content="I am a 21yo Founder and Engineer" />
+    <meta property="og:url" content="https://kedarvartak.com" />
     <meta property="og:site_name" content="Kedar Vartak" />
-    <meta property="og:title" content="{{title}}" />
-    <meta property="og:description" content="{{description}}" />
-    <meta property="og:url" content="{{canonical}}" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:creator" content="@kedar2sexy" />
-    <meta name="twitter:title" content="{{title}}" />
-    <meta name="twitter:description" content="{{description}}" />
-
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300..700&display=swap"
-    />
-    <link rel="stylesheet" href="/assets/site.css" />
+    <meta name="twitter:creator" content="@kdrvrtk" />
+    <meta name="twitter:title" content="Kedar Vartak" />
+    <meta name="twitter:description" content="I am a 21yo Founder and Engineer" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="preload" href="/assets/fonts/victor-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Before first paint: turn on paging and apply a saved theme. Dark is the default. -->
+    <script>
+      document.documentElement.classList.add('paged')
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light'
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <link rel="stylesheet" href="/assets/globals.css" />
+    <link rel="stylesheet" href="/assets/pager.css" />
+    <link rel="stylesheet" href="/assets/ocean.css" />

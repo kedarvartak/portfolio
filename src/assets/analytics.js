@@ -60,12 +60,27 @@ if (!isLocal) {
   posthog.init(POSTHOG_KEY, {
     api_host: '/ingest',
     ui_host: POSTHOG_UI_HOST,
-    capture_pageview: true,
+    capture_pageview: false,
     capture_pageleave: true,
     autocapture: true,
     person_profiles: 'identified_only',
-    defaults: '2025-05-24',
   })
+  posthog.capture('$pageview', { $current_url: window.location.href, path: window.location.pathname })
+
+  /* Vercel Analytics. The script is served by Vercel itself. */
+  window.va = window.va || ((...args) => (window.vaq = window.vaq || []).push(args))
+  const insights = document.createElement('script')
+  insights.src = '/_vercel/insights/script.js'
+  insights.defer = true
+  document.head.appendChild(insights)
+
+  import('https://cdn.jsdelivr.net/npm/web-vitals@3.5.2/dist/web-vitals.js')
+    .then((vitals) => {
+      const report = ({ id, name, value, rating }) =>
+        posthog.capture('web_vital_reported', { id, name, value, rating, path: window.location.pathname })
+      for (const on of ['onCLS', 'onFID', 'onFCP', 'onLCP', 'onTTFB', 'onINP']) vitals[on](report)
+    })
+    .catch(() => {})
 }
 
 /* Outbound and internal link clicks, labelled well enough to read in a
@@ -81,23 +96,10 @@ document.addEventListener('click', (event) => {
   const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null
   if (!anchor) return
 
-  posthog.capture('link_clicked', {
+  posthog.capture('portfolio_link_clicked', {
     href: anchor.href,
-    label: anchor.textContent?.trim().slice(0, 80),
+    label: (anchor.getAttribute('aria-label') || anchor.textContent)?.trim().slice(0, 80),
     kind: linkKind(anchor),
-    path: window.location.pathname,
-  })
-})
-
-/* The context strip is the site's signature control — worth knowing
-   whether anyone actually uses it to navigate. */
-document.addEventListener('click', (event) => {
-  if (isLocal) return
-  const cell = event.target instanceof Element ? event.target.closest('.strip-cell') : null
-  if (!cell) return
-
-  posthog.capture('context_strip_used', {
-    section: cell.title,
     path: window.location.pathname,
   })
 })

@@ -1,0 +1,370 @@
+/* Easy Sanity documentation page. Loaded after globals.css. */
+
+.es-page {
+  width: min(98vw, 1680px);
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 4.5vh 3vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: row;
+  gap: 2.6vw;
+  overflow: visible;
+  background-color: var(--surface);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}
+
+.es-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.es-shell {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: stretch;
+}
+
+.es-nav {
+  position: sticky;
+  top: 2rem;
+  align-self: start;
+  height: calc(100vh - 4rem);
+}
+
+.es-nav-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.4rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-elevated);
+  height: 100%;
+  overflow: hidden;
+}
+
+.es-nav-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.15rem;
+}
+
+.es-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.es-nav-heading {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--subtle);
+}
+
+.es-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.es-nav-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 0.28rem 0.42rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.es-nav-link.is-active {
+  color: var(--text);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.es-nav-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.es-footer-link {
+  color: var(--text);
+  text-decoration: underline;
+  font-weight: 400;
+  transition: opacity 0.2s ease;
+  cursor: pointer;
+}
+
+.es-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.es-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface-elevated);
+}
+
+.es-eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--subtle);
+}
+
+.es-title {
+  font-size: clamp(34px, 3.2vw, 52px);
+  line-height: 1.08;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.es-lead {
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+.es-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface-elevated);
+  scroll-margin-top: 2rem;
+}
+
+.es-section-title {
+  font-size: clamp(24px, 2vw, 34px);
+  line-height: 1.15;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.es-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.es-paragraph {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 76ch;
+}
+
+.es-bullet-list {
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.es-callout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.es-callout-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.es-number-list {
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.es-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.es-mini-card {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.es-mini-card-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.es-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.es-module-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.es-module-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.es-inline-code {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface);
+  padding: 0.12rem 0.35rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.es-tool-description {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.es-pane-title {
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.es-code-shell {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.es-code-label {
+  padding: 0.72rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.es-pre {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.es-two-up {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.es-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.es-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.es-table-head {
+  text-align: left;
+  padding: 0.85rem 0.95rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--subtle);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+.es-table-cell {
+  padding: 0.85rem 0.95rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  vertical-align: top;
+}
+
+.es-tool-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.es-tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.es-tool-name {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.es-tool-grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}

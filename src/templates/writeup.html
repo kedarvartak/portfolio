@@ -1,35 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     {{> head}}
-    <meta property="og:type" content="article" />
-    <meta property="article:published_time" content="{{isoDate}}" />
   </head>
   <body>
-    {{> rail}}
-
-    <main class="shell" id="main">
-      <article class="doc">
-        <div>
-          <header class="doc-head" data-section="{{heading}}">
-            <div class="doc-meta">
-              <time class="rail-label" datetime="{{isoDate}}">{{date}}</time>
-              <span class="rail-label">{{readingMinutes}} min read</span>
+    <main class="split-shell">
+      <div class="split-container">
+        <aside class="split-sidebar">
+          {{nav}}
+          <div class="home-intro-sidebar">
+            <span class="writeup-date">{{date}}</span>
+            <h1 class="home-title">
+              {{heading}}
+            </h1>
+            <p class="home-lead">
+              {{excerpt}}
+            </p>
+          </div>
+        </aside>
+        <section class="split-main">
+          <article class="writeup-detail">
+            {{content}}
+          </article>
+          <footer class="home-footer">
+            <div class="home-footer-links">
+              <a class="inline-link" href="/writeups">all writeups</a>
             </div>
-            <h1 class="doc-title">{{heading}}</h1>
-          </header>
-
-          <div class="prose">{{content}}</div>
-
-          <footer class="doc-foot">
-            <a class="link" href="/writing/">← All writeups</a>
           </footer>
-        </div>
-
-        {{outline}}
-      </article>
-
-      {{> foot}}
+        </section>
+      </div>
     </main>
 
     {{> scripts}}

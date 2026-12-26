@@ -24,6 +24,7 @@ const MIME = {
   '.png': 'image/png',
   '.xml': 'application/xml',
   '.txt': 'text/plain; charset=utf-8',
+  '.woff2': 'font/woff2',
   '.csv': 'text/csv; charset=utf-8',
 }
 
