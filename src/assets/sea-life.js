@@ -8,7 +8,7 @@
 
 const TAU = Math.PI * 2
 
-const random = (a, b = 0) => {
+export const random = (a, b = 0) => {
   const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453
   return n - Math.floor(n)
 }
@@ -17,7 +17,7 @@ const random = (a, b = 0) => {
 
 /* Travels up or down a strip of the sea, swaying, then starts again
    somewhere else across its width. */
-function lane({ seed, time, width, height, speed, margin, sway, lag = 0, middle = 0.52 }) {
+export function lane({ seed, time, width, height, speed, margin, sway, lag = 0, middle = 0.52 }) {
   const length = height + 2 * margin
   const progress = (time * speed) / length + random(seed) * 10
   const lap = Math.floor(progress)
@@ -290,7 +290,7 @@ export function paintGulls(ctx, { side, width, height, time }) {
 /* ---------- Helpers ------------------------------------------------ */
 
 /* A closed curve through the midpoints of the given points. */
-function smooth(ctx, points) {
+export function smooth(ctx, points) {
   const mid = (a, b) => [(a.x + b.x) / 2, (a.y + b.y) / 2]
   ctx.beginPath()
   ctx.moveTo(...mid(points.at(-1), points[0]))

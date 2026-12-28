@@ -1,24 +1,38 @@
 /* ==================================================================
-   A painted sea behind the page, seen from above, with fish under the
-   surface and seagulls over it.
+   A painting behind the page, seen from above: an ocean by day and a
+   koi pond from evening. The picker at the top also offers dunes.
    ------------------------------------------------------------------
-   This file runs it: sizes, theme, timing. The shaders that paint
-   the sea are in ocean-paint.js, the animals in sea-life.js.
+   This file runs them: sizes, theme, timing. The shaders that paint
+   each one are in its *-paint.js file, and what moves about in it in
+   sea-life.js, pond-life.js and land-life.js. The hours are set in
+   head.html.
 
-   The rocks and sea bed are painted once and kept. Each frame
-   only paints the water over them, then the gulls on a canvas above.
+   What holds still is painted once and kept. Each frame only paints
+   what moves over it, then a canvas above that for birds and such.
    The clock is the time of day, so everything carries on where it was
    when you change page.
    ================================================================== */
 
-import { GROUND, RELIEF, VERTEX, WATER } from './ocean-paint.js'
+import * as dunes from './dunes-paint.js'
+import { paintCaravan } from './land-life.js'
+import * as ocean from './ocean-paint.js'
+import { VERTEX } from './paint-common.js'
+import { paintKoi, paintPetals } from './pond-life.js'
+import * as pond from './pond-paint.js'
 import { paintFish, paintGulls } from './sea-life.js'
+
+/* `under` is drawn below the surface, `over` above it. */
+const SCENES = {
+  ocean: { shaders: ocean, under: paintFish, over: paintGulls },
+  pond: { shaders: pond, under: paintKoi, over: paintPetals },
+  dunes: { shaders: dunes, over: paintCaravan },
+}
 
 const FRAME_MS = 1000 / 30
 const MAX_SCALE = 1.5 // canvas pixels per CSS pixel, at most
 const MIN_SCALE = 0.6
 const GAP = 24 // empty pixels between the two sides in the fish texture
-const UNDER = 40 // how far fish and gulls may stray towards the text
+const UNDER = 40 // how far animals and petals may stray towards the text
 
 // Texture units
 const FISH = 0
@@ -26,6 +40,7 @@ const GRAIN = 1
 const HEIGHTS = 2
 const PAINTED = 3
 
+const root = document.documentElement
 const shell = document.querySelector('.split-shell')
 const wide = window.matchMedia('(min-width: 1025px)')
 const still = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -35,12 +50,13 @@ if (shell) start()
 function start() {
   const water = layer()
   const sky = layer()
+  const picker = document.createElement('div')
   const gl = water.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' })
-  const relief = gl && build(gl, RELIEF)
-  const ground = gl && build(gl, GROUND)
-  const sea = gl && build(gl, WATER)
-  if (!relief || !ground || !sea) return
-  const gulls = sky.getContext('2d')
+  if (!gl) return
+  const built = {}
+  let scene = load(root.dataset.scene)
+  if (!scene) return
+  const above = sky.getContext('2d')
   const fishCanvas = document.createElement('canvas')
   const fish = fishCanvas.getContext('2d')
   shell.prepend(water, sky)
@@ -59,7 +75,7 @@ function start() {
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
 
   const page = shell.querySelector('.split-container')
-  const isDay = () => (document.documentElement.dataset.theme === 'light' ? 1 : 0)
+  const isDay = () => (root.dataset.theme === 'light' ? 1 : 0)
   let kept = ''
   let scale = Math.min(window.devicePixelRatio || 1, MAX_SCALE)
   let last = 0
@@ -70,13 +86,21 @@ function start() {
 
   const isStill = () => still.matches || tooSlow
 
-  /* Paint the rocks and sea bed, unless what we have still fits. */
+  /* Shaders are only built for a scene once it is shown. */
+  function load(name) {
+    built[name] ??= Object.fromEntries(
+      Object.entries(SCENES[name].shaders).map(([part, source]) => [part, build(gl, source)]),
+    )
+    return Object.values(built[name]).every(Boolean) && { name, ...SCENES[name], ...built[name] }
+  }
+
+  /* Paint the parts that hold still, unless what we have still fits. */
   function paintGround(common) {
-    const key = [common.size, common.text, scale].join()
+    const key = [scene.name, common.day, common.size, common.text, scale].join()
     if (key === kept) return
     kept = key
-    paint(gl, relief, common, heights, water)
-    paint(gl, ground, common, painted, water)
+    if (scene.RELIEF) paint(gl, scene.RELIEF, common, heights, water)
+    paint(gl, scene.GROUND, common, painted, water)
   }
 
   function draw() {
@@ -98,34 +122,34 @@ function start() {
     resize(sky, width * scale, height * scale)
     resize(fishCanvas, (margin * 2 + GAP) * scale, height * scale)
     const common = {
-      grain: GRAIN, relief: HEIGHTS, size: [width, height], scale,
+      grain: GRAIN, relief: HEIGHTS, day: isDay(), size: [width, height], scale,
       text: [(left + right) / 2, (right - left) / 2 - inset],
     }
     paintGround(common)
 
     fish.setTransform(1, 0, 0, 1, 0, 0)
     fish.clearRect(0, 0, fishCanvas.width, fishCanvas.height)
-    gulls.setTransform(1, 0, 0, 1, 0, 0)
-    gulls.clearRect(0, 0, sky.width, sky.height)
+    above.setTransform(1, 0, 0, 1, 0, 0)
+    above.clearRect(0, 0, sky.width, sky.height)
     for (const { side, x, from, to, offset } of sides) {
-      const scene = { side, width: left, height, time }
-      inside(fish, offset, from, to, height, scale, () => paintFish(fish, scene))
-      inside(gulls, x, side ? -UNDER : 0, side ? left : margin, height, scale, () => {
-        paintGulls(gulls, scene)
+      const view = { side, width: left, height, time, day: isDay() }
+      inside(fish, offset, from, to, height, scale, () => scene.under?.(fish, view))
+      inside(above, x, side ? -UNDER : 0, side ? left : margin, height, scale, () => {
+        scene.over?.(above, view)
         // Fade out towards the text.
-        const fade = gulls.createLinearGradient(side ? 0 : left, 0, side ? -UNDER : margin, 0)
+        const fade = above.createLinearGradient(side ? 0 : left, 0, side ? -UNDER : margin, 0)
         fade.addColorStop(0, 'transparent')
         fade.addColorStop(1, '#000')
-        gulls.globalCompositeOperation = 'destination-out'
-        gulls.fillStyle = fade
-        gulls.fillRect(side ? -UNDER : left, 0, UNDER, height)
+        above.globalCompositeOperation = 'destination-out'
+        above.fillStyle = fade
+        above.fillRect(side ? -UNDER : left, 0, UNDER, height)
       })
     }
 
     gl.activeTexture(gl.TEXTURE0 + FISH)
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, fishCanvas)
-    paint(gl, sea, {
-      ...common, painted: PAINTED, fish: FISH, day: isDay(), time: time % 3600,
+    paint(gl, scene.LIVE, {
+      ...common, painted: PAINTED, fish: FISH, time: time % 3600,
       fishAt: [fishCanvas.width / scale, 0, right - sides[1].offset],
       strip: [margin, right - UNDER],
     }, null, water)
@@ -171,13 +195,49 @@ function start() {
   wide.addEventListener('change', update)
   still.addEventListener('change', update)
   window.addEventListener('resize', () => isStill() && update())
-  new MutationObserver(() => isStill() && update()).observe(document.documentElement, { attributeFilter: ['data-theme'] })
+  new MutationObserver(() => isStill() && update()).observe(root, { attributeFilter: ['data-theme'] })
   water.addEventListener('webglcontextlost', () => {
     cancelAnimationFrame(request)
     water.remove()
     sky.remove()
+    picker.remove()
   })
   update()
+
+  /* A row of names at the top of the page, for trying them all out. The one
+     you pick stays for this visit. */
+  const buttons = Object.keys(SCENES).map((name) => {
+    const button = document.createElement('button')
+    button.textContent = name
+    button.addEventListener('click', () => pick(name))
+    return button
+  })
+  const mark = () => buttons.forEach((b) => b.setAttribute('aria-pressed', b.textContent === scene.name))
+  picker.className = 'scene-picker'
+  picker.setAttribute('role', 'group')
+  picker.setAttribute('aria-label', 'Background')
+  picker.append(...buttons)
+  shell.append(picker)
+  mark()
+
+  function pick(name) {
+    const next = name !== scene.name && load(name)
+    if (!next) return
+    const swap = () => {
+      scene = next
+      root.dataset.scene = name
+      mark()
+      draw()
+    }
+    if (document.startViewTransition && !still.matches) document.startViewTransition(swap)
+    else swap()
+    try {
+      sessionStorage.setItem('portfolio-scene', name)
+    } catch {
+      /* Storage is blocked. The choice lasts for this page only. */
+    }
+    if (window.posthog?.__loaded) window.posthog.capture('background_switched', { background: name })
+  }
 }
 
 function texture(gl, unit, wrap, filter) {
@@ -231,7 +291,7 @@ function randomPixels(count) {
 
 function layer() {
   const canvas = document.createElement('canvas')
-  canvas.className = 'ocean'
+  canvas.className = 'backdrop'
   canvas.setAttribute('aria-hidden', 'true')
   return canvas
 }
@@ -261,7 +321,7 @@ function build(gl, fragment) {
     gl.shaderSource(shader, source)
     gl.compileShader(shader)
     if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-      console.warn('ocean:', gl.getShaderInfoLog(shader))
+      console.warn('background:', gl.getShaderInfoLog(shader))
       return null
     }
     gl.attachShader(program, shader)
