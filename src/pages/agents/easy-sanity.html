@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    {{> head}}
+    <!-- This page has no theme toggle. It opens light, unless you came from
+         another page here, in which case it keeps the theme you had. -->
+    <script>
+      if (!document.referrer.startsWith(location.origin + '/')) document.documentElement.dataset.theme = 'light'
+    </script>
+    <link rel="stylesheet" href="/assets/easy-sanity.css" />
+  </head>
+  <body>
+    <div class="es-page layout-container docs-page-container">
+      <main class="es-main docs-main">
+        <div class="docs-mobile-message">
+          <p>Docs should be viewed from a larger screen.</p>
+        </div>
+        <div class="es-shell docs-shell docs-desktop-shell">
+          <nav aria-label="Documentation sections" class="es-nav docs-nav">
+            <div class="es-nav-inner">
+              <div class="es-nav-sections docs-nav-sections">
+                <div class="es-nav-group">
+                  <p class="es-nav-heading">Getting Started</p>
+                  <div class="es-nav-links">
+                    <a href="#overview" aria-current="location" class="es-nav-link is-active">Overview</a>
+                    <a href="#architecture" class="es-nav-link">Architecture</a>
+                    <a href="#installation" class="es-nav-link">Installation</a>
+                    <a href="#configuration" class="es-nav-link">Configuration</a>
+                  </div>
+                </div>
+                <div class="es-nav-group">
+                  <p class="es-nav-heading">Core Systems</p>
+                  <div class="es-nav-links">
+                    <a href="#data-artifacts" class="es-nav-link">Data &amp; Artifacts</a>
+                    <a href="#reporting-memory" class="es-nav-link">Reporting &amp; Memory</a>
+                    <a href="#tasks-profiles" class="es-nav-link">Tasks &amp; Profiles</a>
+                  </div>
+                </div>
+                <div class="es-nav-group">
+                  <p class="es-nav-heading">Tool Reference</p>
+                  <div class="es-nav-links">
+                    <a href="#session-tools" class="es-nav-link">Session Tools</a>
+                    <a href="#inspection-tools" class="es-nav-link">Inspection Tools</a>
+                    <a href="#interaction-tools" class="es-nav-link">Interaction Tools</a>
+                    <a href="#wait-tools" class="es-nav-link">Wait Tools</a>
+                    <a href="#extraction-tools" class="es-nav-link">Extraction Tools</a>
+                    <a href="#assertion-tools" class="es-nav-link">Assertion Tools</a>
+                    <a href="#task-tools" class="es-nav-link">Task Tools</a>
+                    <a href="#profile-tools" class="es-nav-link">Profile Tools</a>
+                    <a href="#memory-tools" class="es-nav-link">App Memory Tools</a>
+                  </div>
+                </div>
+                <div class="es-nav-group">
+                  <p class="es-nav-heading">Operational Guidance</p>
+                  <div class="es-nav-links">
+                    <a href="#examples" class="es-nav-link">Example Workflows</a>
+                    <a href="#best-practices" class="es-nav-link">Usage Guidance</a>
+                    <a href="#security" class="es-nav-link">Security</a>
+                    <a href="#strengths-limitations" class="es-nav-link">Strengths &amp; Limits</a>
+                    <a href="#related-docs" class="es-nav-link">Related Docs</a>
+                    <a href="#summary" class="es-nav-link">Summary</a>
+                  </div>
+                </div>
+              </div>
+              <footer class="es-nav-footer layout-footer">
+                <a href="/agents" class="es-footer-link">Back to agents</a>
+                <a href="/" class="es-footer-link">Back home</a>
+              </footer>
+            </div>
+          </nav>
+          <div class="es-content">
+            <section class="es-hero">
+              <p class="es-eyebrow">Documentation</p>
+              <h2 class="es-title">Easy Sanity Agent Documentation</h2>
+              <p class="es-lead">Full reference for the Easy Sanity agent: what it is, how it works, how to install it, how to configure it, how to use it, what it stores, and every MCP tool it exposes.</p>
+            </section>
+            <section id="overview" class="es-section">
+              <p class="es-eyebrow">Overview</p>
+              <h2 class="es-section-title">What Easy Sanity is</h2>
+              <div class="es-section-body">
+                <p class="es-paragraph">Easy Sanity is a local browser automation and sanity-testing MCP server. It sits between your IDE agent and a real Chromium browser driven by Playwright.</p>
+                <p class="es-paragraph">It is designed to let an IDE agent such as Codex use natural language to:</p>
+                <ul class="es-bullet-list">
+                  <li>Open and inspect web applications</li>
+                  <li>Interact with forms, buttons, dropdowns, dialogs, tables, and cards</li>
+                  <li>Verify app behavior with explicit assertions</li>
+                  <li>Capture screenshots, reports, and action history</li>
+                  <li>Save reusable workflows as slash-command style tasks</li>
+                  <li>Build persistent application understanding from a target code repository</li>
+                </ul>
+                <div class="es-callout">
+                  <h3 class="es-callout-title">Core idea</h3>
+                  <ol class="es-number-list">
+                    <li>You ask the IDE agent to perform or validate a browser workflow.</li>
+                    <li>The IDE agent calls Easy Sanity MCP tools.</li>
+                    <li>Easy Sanity executes those tool calls in a local Playwright-controlled browser.</li>
+                    <li>The IDE agent reads page state, semantic summaries, assertions, screenshots, action history, and reports to decide what to do next.</li>
+                  </ol>
+                  <p class="es-paragraph">This turns the IDE agent from a text-only assistant into a browser-based sanity-testing agent.</p>
+                </div>
+                <div class="es-mini-grid docs-mini-grid">
+                  <article class="es-mini-card">
+                    <p class="es-mini-card-text">Browser session lifecycle management</p>
+                  </article>
+                  <article class="es-mini-card">
+                    <p class="es-mini-card-text">Semantic browser actions</p>
+                  </article>
+                  <article class="es-mini-card">
+                    <p class="es-mini-card-text">Explicit assertions</p>
+                  </article>
+                  <article class="es-mini-card">
+                    <p class="es-mini-card-text">Synchronization and wait tools</p>
+                  </article>
+                  <article class="es-mini-card">
+                    <p class="es-mini-card-text">Extraction tools for tables, lists, links, and JSON-like page data</p>
+                  </article>
+                  <article class="es-mini-card">
+                    <p class="es-mini-card-text">Evidence capture through screenshots and markdown reports</p>
+                  </article>
+                  <article class="es-mini-card">
+                    <p class="es-mini-card-text">Reusable tasks and slash-command workflows</p>
+                  </article>
+                  <article class="es-mini-card">
+                    <p class="es-mini-card-text">Variable rendering and environment profiles</p>
+                  </article>
+                  <article class="es-mini-card">
+                    <p class="es-mini-card-text">Structured task definitions</p>
+                  </article>
+                  <article class="es-mini-card">
+                    <p class="es-mini-card-text">Persistent repo understanding and testing memory</p>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <section id="architecture" class="es-section">
+              <p class="es-eyebrow">Architecture</p>
+              <h2 class="es-section-title">Codebase structure</h2>
+              <div class="es-section-body">
+                <p class="es-paragraph">The codebase is organized into focused modules:</p>
+                <div class="es-stack">
+                  <article class="es-module-card">
+                    <div class="es-module-header"><code class="es-inline-code">main.py</code></div>
+                    <p class="es-tool-description">Thin MCP entrypoint. Registers task tools, browser tools, and memory tools.</p>
+                  </article>
+                  <article class="es-module-card">
+                    <div class="es-module-header"><code class="es-inline-code">browser/</code></div>
+                    <p class="es-tool-description">Browser session state, browser tools, semantic domain understanding, and report generation.</p>
+                  </article>
+                  <article class="es-module-card">
+                    <div class="es-module-header"><code class="es-inline-code">tasks/</code></div>
+                    <p class="es-tool-description">Saved task system, structured tasks, sample tasks, task rendering, task linting, and profile management.</p>
+                  </article>
+                  <article class="es-module-card">
+                    <div class="es-module-header"><code class="es-inline-code">memory/</code></div>
+                    <p class="es-tool-description">Persistent repo understanding, app memory, testing briefs, and sync-driven learned notes.</p>
+                  </article>
+                  <article class="es-module-card">
+                    <div class="es-module-header"><code class="es-inline-code">config/</code></div>
+                    <p class="es-tool-description">Runtime configuration and environment-backed paths/defaults.</p>
+                  </article>
+                  <article class="es-module-card">
+                    <div class="es-module-header"><code class="es-inline-code">prompts/</code></div>
+                    <p class="es-tool-description">LLM-facing prompt text and reusable prompt templates.</p>
+                  </article>
+                  <article class="es-module-card">
+                    <div class="es-module-header"><code class="es-inline-code">data/</code></div>
+                    <p class="es-tool-description">Saved tasks, profiles, sample tasks, and app memory artifacts.</p>
+                  </article>
+                  <article class="es-module-card">
+                    <div class="es-module-header"><code class="es-inline-code">artifacts/</code></div>
+                    <p class="es-tool-description">Generated screenshots, downloads, and markdown reports.</p>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <section id="installation" class="es-section">
+              <p class="es-eyebrow">Installation</p>
+              <h2 class="es-section-title">Install and run Easy Sanity</h2>
+              <div class="es-section-body">
+                <p class="es-paragraph">Easy Sanity supports three recommended setups: `uvx` for the fastest no-clone install, `pipx` for a permanent global install, and source checkout for development.</p>
+                <div class="es-stack">
+                  <article class="es-callout">
+                    <h3 class="es-pane-title">Recommended: `uvx`</h3>
+                    <p class="es-paragraph">This is the simplest way to run Easy Sanity without cloning the repository.</p>
+                    <div class="es-code-shell">
+                      <div class="es-code-label">1. Install the Playwright browser</div>
+                      <pre class="es-pre"><code>uvx easy-sanity install-browser</code></pre>
+                    </div>
+                    <div class="es-code-shell">
+                      <div class="es-code-label">2. Launch command</div>
+                      <pre class="es-pre"><code>uvx easy-sanity</code></pre>
+                    </div>
+                  </article>
+                  <article class="es-callout">
+                    <h3 class="es-pane-title">Permanent install: `pipx`</h3>
+                    <p class="es-paragraph">Use this if you want a globally available `easy-sanity` command.</p>
+                    <div class="es-code-shell">
+                      <div class="es-code-label">Install package and browser</div>
+                      <pre class="es-pre"><code>pipx install easy-sanity
+easy-sanity install-browser</code></pre>
+                    </div>
+                  </article>
+                  <article class="es-callout">
+                    <h3 class="es-pane-title">Development install from source</h3>
+                    <p class="es-paragraph">Use this when you are working on the repo itself.</p>
+                    <div class="es-two-up docs-two-up">
+                      <div class="es-code-shell">
+                        <div class="es-code-label">Quick setup</div>
+                        <pre class="es-pre"><code>./scripts/setup.sh</code></pre>
+                      </div>
+                      <div class="es-code-shell">
+                        <div class="es-code-label">Manual setup and run</div>
+                        <pre class="es-pre"><code>curl -LsSf https://astral.sh/uv/install.sh | sh
+uv sync
+uv run easy-sanity install-browser
+uv run easy-sanity</code></pre>
+                      </div>
+                    </div>
+                    <div class="es-callout">
+                      <h3 class="es-callout-title">What the setup script does</h3>
+                      <ul class="es-bullet-list">
+                        <li>`uv sync`</li>
+                        <li>`uv run easy-sanity install-browser`</li>
+                      </ul>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <section id="configuration" class="es-section">
+              <p class="es-eyebrow">Configuration</p>
+              <h2 class="es-section-title">MCP client configuration</h2>
+              <div class="es-section-body">
+                <p class="es-paragraph">The recommended MCP startup pattern is to pass runtime values through the server `env` block. `uvx` is the default launch command for Codex, while `pipx` and installed builds use `easy-sanity` directly.</p>
+                <div class="es-stack">
+                  <div class="es-code-shell">
+                    <div class="es-code-label">Codex (`uvx`)</div>
+                    <pre class="es-pre"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;easy-sanity&quot;: {
+      &quot;command&quot;: &quot;uvx&quot;,
+      &quot;args&quot;: [&quot;easy-sanity&quot;],
+      &quot;env&quot;: {
+        &quot;BROWSER_HEADLESS_DEFAULT&quot;: &quot;true&quot;,
+        &quot;BROWSER_DEFAULT_TIMEOUT_MS&quot;: &quot;45000&quot;,
+        &quot;BROWSER_REPORTS_DIR&quot;: &quot;artifacts/reports&quot;,
+        &quot;BROWSER_SCREENSHOTS_DIR&quot;: &quot;artifacts/screenshots&quot;,
+        &quot;BROWSER_DOWNLOADS_DIR&quot;: &quot;artifacts/downloads&quot;,
+        &quot;APP_MEMORY_DIR&quot;: &quot;data/app_memory&quot;
+      }
+    }
+  }
+}</code></pre>
+                  </div>
+                  <div class="es-code-shell">
+                    <div class="es-code-label">Installed build (`easy-sanity`)</div>
+                    <pre class="es-pre"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;easy-sanity&quot;: {
+      &quot;command&quot;: &quot;easy-sanity&quot;,
+      &quot;args&quot;: [],
+      &quot;env&quot;: {
+        &quot;BROWSER_HEADLESS_DEFAULT&quot;: &quot;true&quot;,
+        &quot;BROWSER_DEFAULT_TIMEOUT_MS&quot;: &quot;45000&quot;
+      }
+    }
+  }
+}</code></pre>
+                  </div>
+                  <div class="es-code-shell">
+                    <div class="es-code-label">Claude Code / Cursor / Cline</div>
+                    <pre class="es-pre"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;browser-automation&quot;: {
+      &quot;command&quot;: &quot;easy-sanity&quot;,
+      &quot;args&quot;: [],
+      &quot;env&quot;: {
+        &quot;BROWSER_HEADLESS_DEFAULT&quot;: &quot;true&quot;,
+        &quot;BROWSER_DEFAULT_TIMEOUT_MS&quot;: &quot;45000&quot;
+      }
+    }
+  }
+}</code></pre>
+                  </div>
+                </div>
+                <div class="es-callout">
+                  <h3 class="es-callout-title">After setup</h3>
+                  <ol class="es-number-list">
+                    <li>Restart the MCP client or IDE fully.</li>
+                    <li>Confirm the server appears in MCP tools.</li>
+                    <li>Run a smoke prompt such as `Use easy-sanity to open https://example.com and tell me the page title.`</li>
+                  </ol>
+                </div>
+                <div class="es-table-wrap">
+                  <table class="es-table">
+                    <thead>
+                      <tr>
+                        <th class="es-table-head">Variable</th>
+                        <th class="es-table-head">Purpose</th>
+                        <th class="es-table-head">Default</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="es-table-cell"><code class="es-inline-code">BROWSER_HEADLESS_DEFAULT</code></td>
+                        <td class="es-table-cell">Whether `browser_start` runs headless by default</td>
+                        <td class="es-table-cell"><code class="es-inline-code">false</code></td>
+                      </tr>
+                      <tr>
+                        <td class="es-table-cell"><code class="es-inline-code">BROWSER_DEFAULT_TIMEOUT_MS</code></td>
+                        <td class="es-table-cell">Default Playwright timeout in milliseconds</td>
+                        <td class="es-table-cell"><code class="es-inline-code">30000</code></td>
+                      </tr>
+                      <tr>
+                        <td class="es-table-cell"><code class="es-inline-code">BROWSER_REPORTS_DIR</code></td>
+                        <td class="es-table-cell">Directory for markdown test reports</td>
+                        <td class="es-table-cell"><code class="es-inline-code">artifacts/reports</code></td>
+                      </tr>
+                      <tr>
+                        <td class="es-table-cell"><code class="es-inline-code">BROWSER_SCREENSHOTS_DIR</code></td>
+                        <td class="es-table-cell">Directory for per-step screenshots</td>
+                        <td class="es-table-cell"><code class="es-inline-code">artifacts/screenshots</code></td>
+                      </tr>
+                      <tr>
+                        <td class="es-table-cell"><code class="es-inline-code">BROWSER_DOWNLOADS_DIR</code></td>
+                        <td class="es-table-cell">Directory for downloaded files</td>
+                        <td class="es-table-cell"><code class="es-inline-code">artifacts/downloads</code></td>
+                      </tr>
+                      <tr>
+                        <td class="es-table-cell"><code class="es-inline-code">APP_MEMORY_DIR</code></td>
+                        <td class="es-table-cell">Directory for persistent app-understanding memory</td>
+                        <td class="es-table-cell"><code class="es-inline-code">data/app_memory</code></td>
+                      </tr>
+                      <tr>
+                        <td class="es-table-cell"><code class="es-inline-code">EASY_SANITY_HOME</code></td>
+                        <td class="es-table-cell">Base directory used by installed builds for user-owned runtime data</td>
+                        <td class="es-table-cell"><code class="es-inline-code">platform-specific app data dir</code></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="es-callout">
+                  <h3 class="es-callout-title">Runtime paths</h3>
+                  <ul class="es-bullet-list">
+                    <li>Installed builds default to a user-owned app data directory.</li>
+                    <li>Source checkout runs keep using repo-local paths unless you override them with environment variables.</li>
+                    <li>Use `EASY_SANITY_HOME` if you want to relocate the installed runtime home.</li>
+                  </ul>
+                </div>
+                <div class="es-code-shell">
+                  <div class="es-code-label">Inspect active runtime paths</div>
+                  <pre class="es-pre"><code>easy-sanity paths
+
+uv run easy-sanity paths</code></pre>
+                </div>
+              </div>
+            </section>
+            <section id="data-artifacts" class="es-section">
+              <p class="es-eyebrow">Data Model</p>
+              <h2 class="es-section-title">Saved data and runtime artifacts</h2>
+              <div class="es-section-body">
+                <div class="es-two-up docs-two-up">
+                  <article class="es-callout">
+                    <h3 class="es-pane-title">Saved data</h3>
+                    <ul class="es-bullet-list">
+                      <li>`data/tasks.json` for saved reusable tasks</li>
+                      <li>`data/profiles.json` for reusable variable and environment profiles</li>
+                      <li>`data/sample_tasks.json` for built-in onboarding and smoke-test samples</li>
+                      <li>`data/app_memory/` for persistent repo-understanding memory for target applications</li>
+                    </ul>
+                  </article>
+                  <article class="es-callout">
+                    <h3 class="es-pane-title">Runtime artifacts</h3>
+                    <ul class="es-bullet-list">
+                      <li>`artifacts/reports/` for markdown reports written at the end of browser sessions</li>
+                      <li>`artifacts/screenshots/` for per-step screenshots grouped by session</li>
+                      <li>`artifacts/downloads/` for downloaded files grouped by session</li>
+                    </ul>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <section id="reporting-memory" class="es-section">
+              <p class="es-eyebrow">Runtime Model</p>
+              <h2 class="es-section-title">Reporting and app memory</h2>
+              <div class="es-section-body">
+                <article class="es-callout">
+                  <h3 class="es-pane-title">Reporting model</h3>
+                  <ul class="es-bullet-list">
+                    <li>Step-by-step action history</li>
+                    <li>Timestamps</li>
+                    <li>Semantic route and page-change context</li>
+                    <li>Screenshots</li>
+                    <li>Final markdown report</li>
+                  </ul>
+                  <p class="es-paragraph">Reports are useful for QA evidence, debugging regressions, demo artifacts, and sharing what the agent saw and did.</p>
+                </article>
+                <article class="es-callout">
+                  <h3 class="es-pane-title">App memory model</h3>
+                  <ul class="es-bullet-list">
+                    <li>Scan a local code repository</li>
+                    <li>Infer tech stack</li>
+                    <li>Detect likely workflows</li>
+                    <li>Detect route and entrypoint hints</li>
+                    <li>Detect environment and test asset hints</li>
+                    <li>Generate testing guidance</li>
+                    <li>Persist manual notes and learned notes</li>
+                    <li>Update over time across multiple sync runs</li>
+                  </ul>
+                  <p class="es-paragraph">This is stored per repo under `APP_MEMORY_DIR`.</p>
+                </article>
+              </div>
+            </section>
+            <section id="tasks-profiles" class="es-section">
+              <p class="es-eyebrow">Workflow Layer</p>
+              <h2 class="es-section-title">Tasks and profiles</h2>
+              <div class="es-section-body">
+                <p class="es-paragraph">The task system is designed to make long browser workflows reusable.</p>
+                <div class="es-mini-grid docs-mini-grid">
+                  <article class="es-mini-card">
+                    <p class="es-mini-card-text">Free-form prompt tasks</p>
+                  </article>
+                  <article class="es-mini-card">
+                    <p class="es-mini-card-text">Structured tasks</p>
+                  </article>
+                  <article class="es-mini-card">
+                    <p class="es-mini-card-text">Placeholders such as `{{base_url}}` or `{{password}}`</p>
+                  </article>
+                  <article class="es-mini-card">
+                    <p class="es-mini-card-text">Secret variable detection</p>
+                  </article>
+                  <article class="es-mini-card">
+                    <p class="es-mini-card-text">Reusable profiles such as `dev`, `staging`, or `prod`</p>
+                  </article>
+                  <article class="es-mini-card">
+                    <p class="es-mini-card-text">Sample task import</p>
+                  </article>
+                  <article class="es-mini-card">
+                    <p class="es-mini-card-text">Linting and task-authoring helpers</p>
+                  </article>
+                </div>
+                <div class="es-callout">
+                  <h3 class="es-callout-title">Important current behavior</h3>
+                  <ul class="es-bullet-list">
+                    <li>Saved slash-command tasks store a prompt template.</li>
+                    <li>Profiles and task rendering are supported.</li>
+                    <li>Profile-backed direct slash-command execution may still require the IDE agent to render or bind profile values intentionally.</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+            <section id="session-tools" class="es-section">
+              <p class="es-eyebrow">Tool Reference</p>
+              <h2 class="es-section-title">Browser session tools</h2>
+              <div class="es-section-body">
+                <div class="es-tool-grid">
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_start(task, headless=None)</h3>
+                    <p class="es-tool-description">Starts a new browser session.</p>
+                    <ul class="es-bullet-list">
+                      <li>Begin a browser workflow</li>
+                      <li>Optionally override headless mode</li>
+                      <li>Initialize report, screenshot, and download directories for the session</li>
+                    </ul>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_stop(final_result=None)</h3>
+                    <p class="es-tool-description">Ends the browser session and writes the final report.</p>
+                    <ul class="es-bullet-list">
+                      <li>Close the browser cleanly</li>
+                      <li>Finalize action history</li>
+                      <li>Generate the markdown run report</li>
+                      <li>Return report and screenshot paths</li>
+                    </ul>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_get_history()</h3>
+                    <p class="es-tool-description">Returns session action history.</p>
+                    <ul class="es-bullet-list">
+                      <li>Action list</li>
+                      <li>Semantic change summaries</li>
+                      <li>Route context</li>
+                      <li>Report path</li>
+                      <li>Screenshot directory</li>
+                    </ul>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <section id="inspection-tools" class="es-section">
+              <p class="es-eyebrow">Tool Reference</p>
+              <h2 class="es-section-title">Browser inspection tools</h2>
+              <div class="es-section-body">
+                <div class="es-tool-grid-two docs-tool-grid-two">
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_get_state()</h3>
+                    <p class="es-tool-description">Returns the current page state.</p>
+                    <ul class="es-bullet-list">
+                      <li>URL</li>
+                      <li>Title</li>
+                      <li>Visible text</li>
+                      <li>Interactive elements</li>
+                      <li>Screenshot as base64</li>
+                      <li>Semantic page summary</li>
+                      <li>Route context</li>
+                      <li>Recent semantic change summary</li>
+                    </ul>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_get_dom_summary()</h3>
+                    <p class="es-tool-description">Returns a semantic page understanding summary.</p>
+                    <ul class="es-bullet-list">
+                      <li>Understanding forms</li>
+                      <li>Understanding cards and tables</li>
+                      <li>Identifying dialogs, alerts, headings, and workflow step context</li>
+                    </ul>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_get_accessibility_tree()</h3>
+                    <p class="es-tool-description">Returns a simplified accessibility-oriented tree of interactive elements.</p>
+                    <ul class="es-bullet-list">
+                      <li>Robust role/name-based interaction</li>
+                      <li>Accessibility-friendly selectors</li>
+                    </ul>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_list_forms()</h3>
+                    <p class="es-tool-description">Returns visible forms and their fields.</p>
+                    <ul class="es-bullet-list">
+                      <li>Labels</li>
+                      <li>Names</li>
+                      <li>Placeholders</li>
+                      <li>Required flags</li>
+                      <li>Disabled state</li>
+                      <li>Submit buttons</li>
+                    </ul>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_list_links()</h3>
+                    <p class="es-tool-description">Returns visible links on the page.</p>
+                    <ul class="es-bullet-list">
+                      <li>Navigation validation</li>
+                      <li>Crawl-like sanity workflows</li>
+                    </ul>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_list_network_errors()</h3>
+                    <p class="es-tool-description">Returns failed network requests and error-level console messages seen during the session.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_get_console_logs(level=&quot;&quot;)</h3>
+                    <p class="es-tool-description">Returns session console logs.</p>
+                    <ul class="es-bullet-list">
+                      <li>Optional filter: error</li>
+                      <li>Optional filter: warning</li>
+                      <li>Optional filter: log</li>
+                    </ul>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_get_requests(limit=100)</h3>
+                    <p class="es-tool-description">Returns recent request and response activity captured for the page.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_get_storage()</h3>
+                    <p class="es-tool-description">Returns browser storage details.</p>
+                    <ul class="es-bullet-list">
+                      <li>Cookies</li>
+                      <li>localStorage</li>
+                      <li>sessionStorage</li>
+                    </ul>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_describe_changes()</h3>
+                    <p class="es-tool-description">Compares the current page to the last semantic snapshot and describes what changed.</p>
+                    <ul class="es-bullet-list">
+                      <li>Confirming route changes</li>
+                      <li>Workflow-step changes</li>
+                      <li>Dialog openings</li>
+                      <li>Alert changes</li>
+                    </ul>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <section id="interaction-tools" class="es-section">
+              <p class="es-eyebrow">Tool Reference</p>
+              <h2 class="es-section-title">Browser navigation and interaction tools</h2>
+              <div class="es-section-body">
+                <div class="es-tool-grid-two docs-tool-grid-two">
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_navigate(url)</h3>
+                    <p class="es-tool-description">Navigates to a URL and waits for page load/network idle behavior.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_find_element(description, limit=5)</h3>
+                    <p class="es-tool-description">Finds likely interactive elements using a natural-language description. Useful prompts include `email field`, `login button`, and `search input`.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_click(selector=None, text=None, element_index=None)</h3>
+                    <p class="es-tool-description">Low-level click tool supporting CSS selector click, visible text click, and `browser_get_state()` element index click.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_click_by_role(role, name, exact=False)</h3>
+                    <p class="es-tool-description">Clicks an element by accessible role and name. Examples include a button named `Login` or a link named `Dashboard`.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_click_by_label(name)</h3>
+                    <p class="es-tool-description">Clicks an element by human-readable label or visible name.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_fill(field, text, press_enter=False)</h3>
+                    <p class="es-tool-description">Fills a field semantically using label, placeholder, name, id, `data-testid`, and fallback aria/attribute matching.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_select_option(label, value)</h3>
+                    <p class="es-tool-description">Selects a value in a select/dropdown control using a semantic field label.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_type(selector, text, press_enter=False)</h3>
+                    <p class="es-tool-description">Low-level typed input by CSS selector.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_press_key(key)</h3>
+                    <p class="es-tool-description">Presses a keyboard key such as `Enter`, `Escape`, or `Tab`.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_hover(selector)</h3>
+                    <p class="es-tool-description">Hovers over an element by selector.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_drag_and_drop(source, target)</h3>
+                    <p class="es-tool-description">Performs drag-and-drop between two selectors.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_upload_file(selector, path)</h3>
+                    <p class="es-tool-description">Uploads a local file into a file input.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_download_file(link_or_selector)</h3>
+                    <p class="es-tool-description">Triggers a download and stores the file under the session download directory.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_refresh()</h3>
+                    <p class="es-tool-description">Refreshes the current page.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_go_back()</h3>
+                    <p class="es-tool-description">Moves backward in browser history.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_go_forward()</h3>
+                    <p class="es-tool-description">Moves forward in browser history.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_open_tab(url=&quot;&quot;)</h3>
+                    <p class="es-tool-description">Opens a new tab and optionally navigates it.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_switch_tab(index=-1, title=&quot;&quot;)</h3>
+                    <p class="es-tool-description">Switches the active tab by index or title substring.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_close_tab()</h3>
+                    <p class="es-tool-description">Closes the current tab and switches to another open tab.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_scroll(direction=&quot;down&quot;, amount=500)</h3>
+                    <p class="es-tool-description">Scrolls the page up or down.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_wait(seconds=2)</h3>
+                    <p class="es-tool-description">Simple fixed wait helper. Useful for animation and unstable UI, though smarter wait tools are preferred when possible.</p>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <section id="wait-tools" class="es-section">
+              <p class="es-eyebrow">Tool Reference</p>
+              <h2 class="es-section-title">Synchronization and wait tools</h2>
+              <div class="es-section-body">
+                <div class="es-tool-grid">
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_wait_for_text(text, timeout_ms=10000)</h3>
+                    <p class="es-tool-description">Waits until visible text appears.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_wait_for_element(selector, timeout_ms=10000, state=&quot;visible&quot;)</h3>
+                    <p class="es-tool-description">Waits for an element reach a given state such as `visible`, `attached`, `hidden`, or `detached`.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_wait_for_url(pattern, timeout_ms=10000)</h3>
+                    <p class="es-tool-description">Waits until the current URL matches a substring pattern.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_wait_for_navigation(timeout_ms=10000)</h3>
+                    <p class="es-tool-description">Waits until page navigation/load completes.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_wait_for_network_idle(timeout_ms=10000)</h3>
+                    <p class="es-tool-description">Waits until Playwright reports network-idle state.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_wait_for_disappearance(selector, timeout_ms=10000)</h3>
+                    <p class="es-tool-description">Waits until an element disappears or becomes hidden.</p>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <section id="extraction-tools" class="es-section">
+              <p class="es-eyebrow">Tool Reference</p>
+              <h2 class="es-section-title">Extraction tools</h2>
+              <div class="es-section-body">
+                <div class="es-tool-grid">
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_extract(selector)</h3>
+                    <p class="es-tool-description">Extracts text from a specific element.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_extract_table(selector)</h3>
+                    <p class="es-tool-description">Extracts table headers and row data.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_extract_list(selector)</h3>
+                    <p class="es-tool-description">Extracts items from a list-like container.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_extract_json_from_page()</h3>
+                    <p class="es-tool-description">Extracts JSON-like page data from JSON script tags and common framework globals.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_extract_links()</h3>
+                    <p class="es-tool-description">Extracts link text and URLs from the page.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_capture_section(selector)</h3>
+                    <p class="es-tool-description">Captures the section text and a base64 screenshot of that section.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">browser_compare_text(selector, expected)</h3>
+                    <p class="es-tool-description">Compares an element’s text to an expected value and returns pass/fail data.</p>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <section id="assertion-tools" class="es-section">
+              <p class="es-eyebrow">Tool Reference</p>
+              <h2 class="es-section-title">Assertion tools</h2>
+              <div class="es-section-body">
+                <p class="es-paragraph">These tools shift Easy Sanity from browser automation into explicit testing.</p>
+                <div class="es-tool-grid-two docs-tool-grid-two">
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">assert_url_contains(expected_text)</h3>
+                    <p class="es-tool-description">Asserts the current URL contains a substring.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">assert_url_equals(expected_url)</h3>
+                    <p class="es-tool-description">Asserts the current URL exactly matches a value.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">assert_page_title(expected_text)</h3>
+                    <p class="es-tool-description">Asserts the page title contains the expected text.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">assert_text_visible(text)</h3>
+                    <p class="es-tool-description">Asserts specific text is visible on the page.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">assert_text_not_visible(text)</h3>
+                    <p class="es-tool-description">Asserts specific text is not visible.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">assert_text_contains(text)</h3>
+                    <p class="es-tool-description">Asserts the body text contains a string.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">assert_text_matches(pattern)</h3>
+                    <p class="es-tool-description">Asserts the visible page text matches a regex pattern.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">assert_element_exists(selector)</h3>
+                    <p class="es-tool-description">Asserts an element exists.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">assert_element_visible(selector)</h3>
+                    <p class="es-tool-description">Asserts an element exists and is visible.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">assert_element_hidden(selector)</h3>
+                    <p class="es-tool-description">Asserts an element is hidden or absent.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">assert_element_enabled(selector)</h3>
+                    <p class="es-tool-description">Asserts an element exists and is enabled.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">assert_input_value(selector, expected)</h3>
+                    <p class="es-tool-description">Asserts an input/select/textarea has the expected current value.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">assert_count(selector, expected)</h3>
+                    <p class="es-tool-description">Asserts a selector matches an exact number of elements.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">assert_no_console_errors()</h3>
+                    <p class="es-tool-description">Asserts no error-level console messages were captured in the session.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">assert_no_failed_requests()</h3>
+                    <p class="es-tool-description">Asserts no failed requests were captured in the session.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">assert_screenshot_stable(selector=&quot;body&quot;)</h3>
+                    <p class="es-tool-description">Takes two short-interval screenshots and asserts they are identical. Useful for checking visual stability and detecting still-changing UI.</p>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <section id="task-tools" class="es-section">
+              <p class="es-eyebrow">Tool Reference</p>
+              <h2 class="es-section-title">Task tools</h2>
+              <div class="es-section-body">
+                <div class="es-tool-grid">
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">task_create(name, prompt, description=&quot;&quot;)</h3>
+                    <p class="es-tool-description">Creates a reusable saved task and registers it as a slash-command-style prompt.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">task_create_structured(...)</h3>
+                    <p class="es-tool-description">Creates a structured task definition with fields such as purpose, steps, assertions, inputs, retry policy, and expected result.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">task_preview_structured(...)</h3>
+                    <p class="es-tool-description">Previews a structured task without saving it.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">task_list()</h3>
+                    <p class="es-tool-description">Lists saved tasks.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">task_get(name)</h3>
+                    <p class="es-tool-description">Returns the full definition of a saved task.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">task_delete(name)</h3>
+                    <p class="es-tool-description">Deletes a saved task.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">task_render(name, profile=&quot;&quot;, variables_json=&quot;{}&quot;, mask_secrets=False)</h3>
+                    <p class="es-tool-description">Renders a templated task with merged variables. Precedence is explicit variables, then profile values, then environment variables.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">task_lint(name=&quot;&quot;, prompt=&quot;&quot;)</h3>
+                    <p class="es-tool-description">Lints a task prompt for vagueness, missing URL, missing verification, hardcoded secret-like content, and missing structure.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">task_wizard_template(goal, start_url=&quot;&quot;, include_placeholders=True, include_assertions=True)</h3>
+                    <p class="es-tool-description">Generates a starter task draft from a goal.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">sample_tasks_list()</h3>
+                    <p class="es-tool-description">Lists bundled sample tasks.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">sample_tasks_import(names_json=&quot;[]&quot;, overwrite=False)</h3>
+                    <p class="es-tool-description">Imports bundled sample tasks into saved tasks.</p>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <section id="profile-tools" class="es-section">
+              <p class="es-eyebrow">Tool Reference</p>
+              <h2 class="es-section-title">Profile tools</h2>
+              <div class="es-section-body">
+                <div class="es-tool-grid">
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">profile_save(name, variables_json, description=&quot;&quot;)</h3>
+                    <p class="es-tool-description">Creates or updates a reusable variable profile.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">profile_list()</h3>
+                    <p class="es-tool-description">Lists all profiles.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">profile_get(name, mask_secrets=True)</h3>
+                    <p class="es-tool-description">Returns a profile, optionally masking secrets.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">profile_delete(name)</h3>
+                    <p class="es-tool-description">Deletes a profile.</p>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <section id="memory-tools" class="es-section">
+              <p class="es-eyebrow">Tool Reference</p>
+              <h2 class="es-section-title">App memory tools</h2>
+              <div class="es-section-body">
+                <div class="es-tool-grid">
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">app_memory_sync(repo_path, app_name=&quot;&quot;, focus=&quot;&quot;, max_files=250)</h3>
+                    <p class="es-tool-description">Scans a target repository and builds or updates a persistent understanding map.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">app_memory_get(repo_path)</h3>
+                    <p class="es-tool-description">Returns stored memory for a repo.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">app_memory_add_note(repo_path, note, category=&quot;workflow&quot;)</h3>
+                    <p class="es-tool-description">Adds a manual persistent note to the memory map.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">app_memory_testing_brief(repo_path, goal=&quot;&quot;)</h3>
+                    <p class="es-tool-description">Builds a test-oriented brief from stored repo understanding.</p>
+                  </article>
+                  <article class="es-tool-card">
+                    <h3 class="es-tool-name">app_memory_list()</h3>
+                    <p class="es-tool-description">Lists all persisted repo memory entries.</p>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <section id="examples" class="es-section">
+              <p class="es-eyebrow">Examples</p>
+              <h2 class="es-section-title">Usage patterns</h2>
+              <div class="es-section-body">
+                <div class="es-stack">
+                  <article class="es-callout">
+                    <h3 class="es-pane-title">Example 1: Simple browser inspection</h3>
+                    <div class="es-code-shell">
+                      <div class="es-code-label">Prompt</div>
+                      <pre class="es-pre"><code>Use easy-sanity to open https://example.com and tell me the page title.</code></pre>
+                    </div>
+                    <ul class="es-bullet-list">
+                      <li>`browser_start`</li>
+                      <li>`browser_navigate`</li>
+                      <li>`browser_get_state`</li>
+                      <li>`browser_stop`</li>
+                    </ul>
+                  </article>
+                  <article class="es-callout">
+                    <h3 class="es-pane-title">Example 2: Login sanity check</h3>
+                    <div class="es-code-shell">
+                      <div class="es-code-label">Prompt</div>
+                      <pre class="es-pre"><code>Use easy-sanity to log into the app, verify the dashboard opens, and stop with a pass/fail summary.</code></pre>
+                    </div>
+                    <ul class="es-bullet-list">
+                      <li>`browser_start`</li>
+                      <li>`browser_navigate`</li>
+                      <li>`browser_fill`</li>
+                      <li>`browser_click_by_role`</li>
+                      <li>`browser_wait_for_network_idle`</li>
+                      <li>`assert_url_contains`</li>
+                      <li>`assert_text_visible`</li>
+                      <li>`browser_stop`</li>
+                    </ul>
+                  </article>
+                  <article class="es-callout">
+                    <h3 class="es-pane-title">Example 3: Reusable profile-backed task</h3>
+                    <div class="es-code-shell">
+                      <div class="es-code-label">Prompt</div>
+                      <pre class="es-pre"><code>Create a saved browser workflow with placeholders for URL, email, and password.</code></pre>
+                    </div>
+                    <ol class="es-number-list">
+                      <li>Save the task with `task_create`</li>
+                      <li>Save credentials with `profile_save`</li>
+                      <li>Render or execute with `task_render`</li>
+                    </ol>
+                  </article>
+                  <article class="es-callout">
+                    <h3 class="es-pane-title">Example 4: Repo-aware sanity testing</h3>
+                    <div class="es-code-shell">
+                      <div class="es-code-label">Prompt</div>
+                      <pre class="es-pre"><code>Use easy-sanity to sync the target app repo into memory and generate a testing brief for the login workflow.</code></pre>
+                    </div>
+                    <ul class="es-bullet-list">
+                      <li>`app_memory_sync`</li>
+                      <li>`app_memory_testing_brief`</li>
+                    </ul>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <section id="best-practices" class="es-section">
+              <p class="es-eyebrow">Guidance</p>
+              <h2 class="es-section-title">Recommended usage guidance</h2>
+              <div class="es-section-body">
+                <ul class="es-bullet-list">
+                  <li>Prefer semantic tools before raw selector tools.</li>
+                  <li>Prefer wait tools over fixed sleeps.</li>
+                  <li>Use assertions for explicit pass/fail checks.</li>
+                  <li>Use `browser_get_dom_summary` when a page layout is complex.</li>
+                  <li>Use tasks and profiles for repeated flows.</li>
+                  <li>Use app memory when the agent also has access to the application repository.</li>
+                  <li>Try the launch command directly in a terminal first if an MCP client is not showing tools.</li>
+                </ul>
+              </div>
+            </section>
+            <section id="security" class="es-section">
+              <p class="es-eyebrow">Operations</p>
+              <h2 class="es-section-title">Security and secret handling</h2>
+              <div class="es-section-body">
+                <ul class="es-bullet-list">
+                  <li>Store passwords and secrets in profiles or external environment variables.</li>
+                  <li>Avoid saving credentials directly inside reusable tasks.</li>
+                  <li>Use placeholders such as <code class="es-inline-code">{{password}}</code> in tasks.</li>
+                  <li>Use `mask_secrets=true` when retrieving or rendering sensitive profiles.</li>
+                </ul>
+                <div class="es-callout">
+                  <h3 class="es-callout-title">Important nuance</h3>
+                  <ul class="es-bullet-list">
+                    <li>The secret exists in the runtime values if the agent needs to log in.</li>
+                    <li>Masking helps reduce accidental display and persistence in tool output.</li>
+                    <li>It does not replace real secret-management practices.</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+            <section id="strengths-limitations" class="es-section">
+              <p class="es-eyebrow">Operational Fit</p>
+              <h2 class="es-section-title">Strengths and limitations</h2>
+              <div class="es-section-body">
+                <div class="es-two-up docs-two-up">
+                  <article class="es-callout">
+                    <h3 class="es-pane-title">Current strengths</h3>
+                    <ul class="es-bullet-list">
+                      <li>Internal smoke tests</li>
+                      <li>Browser-based sanity checks</li>
+                      <li>Navigating real product flows</li>
+                      <li>Collecting step evidence</li>
+                      <li>Reusable LLM-driven workflows</li>
+                      <li>Repo-informed exploratory sanity testing</li>
+                    </ul>
+                  </article>
+                  <article class="es-callout">
+                    <h3 class="es-pane-title">Current limitations</h3>
+                    <ul class="es-bullet-list">
+                      <li>Profile-aware direct slash-command execution still requires intentional agent behavior.</li>
+                      <li>Some highly dynamic or custom component libraries may still require fallback selectors.</li>
+                      <li>Browser automation quality still depends partly on the reasoning quality of the IDE agent.</li>
+                      <li>Local runtime environment must have Playwright Chromium installed.</li>
+                      <li>Some advanced reporting-tool APIs proposed in the roadmap are not yet implemented.</li>
+                    </ul>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <section id="related-docs" class="es-section">
+              <p class="es-eyebrow">Support</p>
+              <h2 class="es-section-title">Source run and troubleshooting</h2>
+              <div class="es-section-body">
+                <div class="es-stack">
+                  <article class="es-callout">
+                    <h3 class="es-pane-title">Run from a source checkout</h3>
+                    <div class="es-code-shell">
+                      <div class="es-code-label">Repo launch</div>
+                      <pre class="es-pre"><code>uv run easy-sanity</code></pre>
+                    </div>
+                  </article>
+                  <article class="es-callout">
+                    <h3 class="es-pane-title">Troubleshooting</h3>
+                    <ul class="es-bullet-list">
+                      <li>If `easy-sanity: command not found`, confirm `pipx` is on your shell path.</li>
+                      <li>If you used `uvx`, launch the server through `uvx easy-sanity` instead of `easy-sanity`.</li>
+                      <li>If browser launch fails, install Chromium first.</li>
+                      <li>If the MCP client starts but no tools appear, restart the IDE and re-check `command`, `args`, and `env`.</li>
+                    </ul>
+                    <div class="es-code-shell">
+                      <div class="es-code-label">Install Chromium when browser launch fails</div>
+                      <pre class="es-pre"><code>easy-sanity install-browser
+
+uvx easy-sanity install-browser</code></pre>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <section id="summary" class="es-section">
+              <p class="es-eyebrow">Summary</p>
+              <h2 class="es-section-title">What Easy Sanity brings together</h2>
+              <div class="es-section-body">
+                <p class="es-paragraph">Easy Sanity is a local MCP browser-testing agent that combines:</p>
+                <ul class="es-bullet-list">
+                  <li>Browser control</li>
+                  <li>Semantic page understanding</li>
+                  <li>Explicit assertions</li>
+                  <li>Evidence capture</li>
+                  <li>Reusable tasks</li>
+                  <li>Environment profiles</li>
+                  <li>Persistent app memory</li>
+                </ul>
+                <p class="es-paragraph">Together, those pieces make it much more than a raw browser driver. It is designed to be an autonomous, reusable, test-oriented browser agent for real application sanity testing.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    {{> scripts}}
+    <script type="module" src="/assets/docs-nav.js"></script>
+  </body>
+</html>

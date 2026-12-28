@@ -1,0 +1,40 @@
+<meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta name="author" content="Kedar Vartak" />
+    <meta name="keywords" content="Kedar Vartak,entrepreneur,founder,engineer,developer,startup" />
+    <meta name="creator" content="Kedar Vartak" />
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
+    <meta property="og:title" content="Kedar Vartak" />
+    <meta property="og:description" content="I am a 21yo Founder and Engineer" />
+    <meta property="og:url" content="https://kedarvartak.com" />
+    <meta property="og:site_name" content="Kedar Vartak" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@kdrvrtk" />
+    <meta name="twitter:title" content="Kedar Vartak" />
+    <meta name="twitter:description" content="I am a 21yo Founder and Engineer" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="preload" href="/assets/fonts/victor-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Before first paint: turn on paging, apply a saved theme (dark is the default), and
+         pick the background: ocean from 6am to 6pm, pond otherwise, unless switched by hand. -->
+    <script>
+      document.documentElement.classList.add('paged')
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light'
+      } catch {}
+      const hour = new Date().getHours()
+      let scene = hour >= 6 && hour < 18 ? 'ocean' : 'pond'
+      try {
+        const chosen = sessionStorage.getItem('portfolio-scene')
+        if (['ocean', 'pond', 'dunes'].includes(chosen)) scene = chosen
+      } catch {}
+      document.documentElement.dataset.scene = scene
+    </script>
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <link rel="stylesheet" href="/assets/globals.css" />
+    <link rel="stylesheet" href="/assets/pager.css" />
+    <link rel="stylesheet" href="/assets/background.css" />

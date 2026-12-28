@@ -1,0 +1,376 @@
+#!/usr/bin/env node
+/**
+ * Static site generator for kedarvartak.com. No dependencies.
+ *
+ *   1. Expand {{> partial}} includes and {{variables}} in src/pages/
+ *   2. Turn writeups/*.md into pages
+ *   3. Copy src/assets/ and public/ into dist/
+ *
+ * Run: node build.js   (or `npm run build`)
+ */
+
+const fs = require('fs')
+const path = require('path')
+
+const SRC = path.join(__dirname, 'src')
+const WRITEUPS = path.join(__dirname, 'writeups')
+const PUBLIC = path.join(__dirname, 'public')
+const DIST = path.join(__dirname, 'dist')
+
+const PAGES = {
+  'index.html': { nav: '/', title: 'Kedar Vartak', description: 'I am a 21yo Founder and Engineer' },
+  'agents.html': {
+    nav: '/agents',
+    title: "Kedar's Agents - Kedar Vartak",
+    description: 'A closer look at AI agents and applied systems built by Kedar Vartak.',
+  },
+  'agents/easy-sanity.html': {
+    title: 'Easy Sanity Documentation - Kedar Vartak',
+    description: 'Embedded product documentation for the Easy Sanity regression testing agent.',
+  },
+  'writeups.html': {
+    nav: '/writeups',
+    title: 'Writeups - Kedar Vartak',
+    description: 'Long-form writing on agent memory, systems, and how software should behave under pressure.',
+  },
+  'shitposts.html': {
+    nav: '/shitposts',
+    title: 'Shitposts - Kedar Vartak',
+    description: 'Short-form posts on software, systems, and building things that matter.',
+  },
+  '404.html': {},
+}
+
+const NAV = [
+  ['/', 'start'],
+  ['/agents', 'agents'],
+]
+
+const escapeHtml = (text) =>
+  text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#x27;')
+
+/* ------------------------------------------------------------------ *
+ * Markdown
+ * ------------------------------------------------------------------ */
+
+// Handles: images, links, bold, italic, inline-code, in that priority order.
+function renderInline(text) {
+  return text
+    .split(/(!\[[^\]]*\]\([^)]+\)|`[^`]+`|\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g)
+    .filter(Boolean)
+    .map((token) => {
+      const img = token.match(/^!\[([^\]]*)\]\(([^)]+)\)$/)
+      if (img) return `<img src="${escapeHtml(img[2])}" alt="${escapeHtml(img[1])}" class="markdown-img-inline" />`
+
+      const link = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+      if (link) return `<a href="${escapeHtml(link[2])}" class="markdown-link">${escapeHtml(link[1])}</a>`
+
+      if (token.startsWith('**') && token.endsWith('**')) return `<strong>${escapeHtml(token.slice(2, -2))}</strong>`
+      if (token.startsWith('*') && token.endsWith('*')) return `<em>${escapeHtml(token.slice(1, -1))}</em>`
+      if (token.startsWith('`') && token.endsWith('`')) return `<code>${escapeHtml(token.slice(1, -1))}</code>`
+      return escapeHtml(token)
+    })
+    .join('')
+}
+
+function parseTableRow(line) {
+  return line.split('|').slice(1, -1).map(c => c.trim())
+}
+
+function isSeparatorRow(cells) {
+  return cells.length > 0 && cells.every(c => /^[-: ]+$/.test(c))
+}
+
+function parseBlocks(markdown) {
+  const lines = markdown.split('\n')
+  const blocks = []
+  let index = 0
+
+  while (index < lines.length) {
+    const line = lines[index]
+
+    if (!line.trim()) {
+      index += 1
+      continue
+    }
+
+    // Fenced code block
+    if (line.startsWith('```')) {
+      const language = line.slice(3).trim()
+      const content = []
+      index += 1
+      while (index < lines.length && !lines[index].startsWith('```')) {
+        content.push(lines[index])
+        index += 1
+      }
+      blocks.push({ type: 'code', language, content: content.join('\n').trim() })
+      index += 1
+      continue
+    }
+
+    // Heading
+    const headingMatch = line.match(/^(#{1,3})\s+(.*)$/)
+    if (headingMatch) {
+      blocks.push({
+        type: 'heading',
+        level: headingMatch[1].length,
+        text: headingMatch[2].trim(),
+      })
+      index += 1
+      continue
+    }
+
+    // Horizontal rule — must come before paragraph so --- isn't swallowed
+    if (/^-{3,}$/.test(line.trim())) {
+      blocks.push({ type: 'hr' })
+      index += 1
+      continue
+    }
+
+    // Blockquote
+    if (line.trimStart().startsWith('>')) {
+      const bqLines = []
+      while (index < lines.length && lines[index].trimStart().startsWith('>')) {
+        bqLines.push(lines[index].replace(/^>\s?/, ''))
+        index += 1
+      }
+      blocks.push({ type: 'blockquote', text: bqLines.join(' ') })
+      continue
+    }
+
+    // Table — detect by leading pipe
+    if (line.trimStart().startsWith('|')) {
+      const tableLines = []
+      while (index < lines.length && lines[index].trimStart().startsWith('|')) {
+        tableLines.push(lines[index])
+        index += 1
+      }
+      if (tableLines.length >= 2) {
+        const [headerLine, sepLine, ...dataLines] = tableLines
+        const headers = parseTableRow(headerLine)
+        if (isSeparatorRow(parseTableRow(sepLine))) {
+          blocks.push({ type: 'table', headers, rows: dataLines.map(parseTableRow) })
+          continue
+        }
+      }
+      // Not a valid table — treat as paragraph text
+      blocks.push({ type: 'paragraph', text: tableLines.join(' ') })
+      continue
+    }
+
+    // Standalone image line: ![alt](src)
+    const standaloneImg = line.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)$/)
+    if (standaloneImg) {
+      blocks.push({ type: 'image', alt: standaloneImg[1], src: standaloneImg[2] })
+      index += 1
+      continue
+    }
+
+    // Unordered list
+    if (line.startsWith('- ')) {
+      const items = []
+      while (index < lines.length && lines[index].startsWith('- ')) {
+        items.push(lines[index].slice(2).trim())
+        index += 1
+      }
+      blocks.push({ type: 'unordered-list', items })
+      continue
+    }
+
+    // Ordered list
+    if (/^\d+\.\s/.test(line)) {
+      const items = []
+      while (index < lines.length && /^\d+\.\s/.test(lines[index])) {
+        items.push(lines[index].replace(/^\d+\.\s/, '').trim())
+        index += 1
+      }
+      blocks.push({ type: 'ordered-list', items })
+      continue
+    }
+
+    // Paragraph — break on any block-level marker
+    const paragraph = []
+    while (
+      index < lines.length &&
+      lines[index].trim() &&
+      !lines[index].startsWith('```') &&
+      !lines[index].startsWith('- ') &&
+      !/^\d+\.\s/.test(lines[index]) &&
+      !/^(#{1,3})\s+/.test(lines[index]) &&
+      !/^-{3,}$/.test(lines[index].trim()) &&
+      !lines[index].trimStart().startsWith('>') &&
+      !lines[index].trimStart().startsWith('|') &&
+      !/^!\[[^\]]*\]\([^)]+\)$/.test(lines[index].trim())
+    ) {
+      paragraph.push(lines[index].trim())
+      index += 1
+    }
+    if (paragraph.length > 0) {
+      blocks.push({ type: 'paragraph', text: paragraph.join(' ') })
+    }
+  }
+
+  return blocks
+}
+
+function renderBlock(block) {
+  const items = () => block.items.map((item) => `<li>${renderInline(item)}</li>`).join('')
+
+  switch (block.type) {
+    case 'heading':
+      return `<h${block.level} class="markdown-h${block.level}">${renderInline(block.text)}</h${block.level}>`
+    case 'paragraph':
+      return `<p class="markdown-paragraph">${renderInline(block.text)}</p>`
+    case 'image':
+      return `<img src="${escapeHtml(block.src)}" alt="${escapeHtml(block.alt)}" class="markdown-img" />`
+    case 'blockquote':
+      return `<blockquote class="markdown-blockquote">${renderInline(block.text)}</blockquote>`
+    case 'hr':
+      return '<hr class="markdown-hr" />'
+    case 'unordered-list':
+      return `<ul class="markdown-list">${items()}</ul>`
+    case 'ordered-list':
+      return `<ol class="markdown-ordered-list">${items()}</ol>`
+    case 'table': {
+      const row = (cells, tag) => `<tr>${cells.map((cell) => `<${tag}>${renderInline(cell)}</${tag}>`).join('')}</tr>`
+      const head = row(block.headers, 'th')
+      const body = block.rows.map((cells) => row(cells, 'td')).join('')
+      return `<div class="markdown-table-wrap"><table class="markdown-table"><thead>${head}</thead><tbody>${body}</tbody></table></div>`
+    }
+    case 'code':
+      if (block.language === 'mermaid') {
+        return `<div class="mermaid-shell" data-mermaid="${escapeHtml(block.content)}"><div class="mermaid-loading">rendering diagram...</div></div>`
+      }
+      return `<pre class="markdown-code-block"><code>${escapeHtml(block.content)}</code></pre>`
+  }
+}
+
+// The first H1 repeats the page title, which the sidebar already shows.
+function renderMarkdown(markdown) {
+  const blocks = parseBlocks(markdown)
+  const firstH1 = blocks.findIndex((block) => block.type === 'heading' && block.level === 1)
+  const html = blocks.filter((_, index) => index !== firstH1).map(renderBlock)
+  return `<div class="markdown-flow">\n${html.join('\n')}\n</div>`
+}
+
+/* ------------------------------------------------------------------ *
+ * Writeups
+ * ------------------------------------------------------------------ */
+
+function parseFrontmatter(source, file) {
+  const match = source.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/)
+  if (!match) throw new Error(`${file} is missing frontmatter.`)
+
+  const frontmatter = {}
+  for (const line of match[1].split('\n')) {
+    const separator = line.indexOf(':')
+    if (separator !== -1) frontmatter[line.slice(0, separator).trim()] = line.slice(separator + 1).trim()
+  }
+  return { frontmatter, content: match[2].trim() }
+}
+
+function formatDate(value) {
+  const date = new Date(`${value}T00:00:00Z`)
+  if (Number.isNaN(date.getTime())) return value
+  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(date)
+}
+
+function loadWriteups() {
+  return fs
+    .readdirSync(WRITEUPS)
+    .filter((file) => file.endsWith('.md'))
+    .sort()
+    .map((file) => {
+      const slug = file.replace(/\.md$/, '')
+      const { frontmatter, content } = parseFrontmatter(fs.readFileSync(path.join(WRITEUPS, file), 'utf8'), file)
+      return {
+        slug,
+        title: frontmatter.title ?? slug,
+        excerpt: frontmatter.excerpt ?? '',
+        date: formatDate(frontmatter.date ?? ''),
+        sortDate: frontmatter.date ?? '',
+        content,
+      }
+    })
+    .sort((a, b) => b.sortDate.localeCompare(a.sortDate))
+}
+
+const writeupItem = (writeup) => `<article class="writeup-item">
+              <span class="writeup-date">${escapeHtml(writeup.date)}</span>
+              <h2 class="writeup-title"><a class="writeup-link" href="/writeups/${writeup.slug}">${escapeHtml(writeup.title)}</a></h2>
+              <p class="writeup-content">${escapeHtml(writeup.excerpt)}</p>
+            </article>`
+
+/* ------------------------------------------------------------------ *
+ * Pages
+ * ------------------------------------------------------------------ */
+
+function navMarkup(active) {
+  const links = NAV.map(
+    ([href, label]) => `<a class="home-nav-link${href === active ? ' home-nav-link-active' : ''}" href="${href}">${label}</a>`
+  )
+  return `<header class="home-nav" aria-label="Primary">
+            <div class="home-nav-links">
+              ${links.join('\n              ')}
+            </div>
+            <button class="theme-toggle-btn">light</button>
+          </header>`
+}
+
+function render(templatePath, values) {
+  return fs
+    .readFileSync(path.join(SRC, templatePath), 'utf8')
+    .replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, name) => fs.readFileSync(path.join(SRC, 'partials', `${name}.html`), 'utf8'))
+    // Unknown names stay as written: the Easy Sanity docs show a literal {{base_url}}.
+    .replace(/\{\{(\w+)\}\}/g, (match, key) => values[key] ?? match)
+}
+
+// Clean URLs: agents.html is written to agents/index.html.
+function writePage(file, html) {
+  const flat = file === 'index.html' || file === '404.html'
+  const target = path.join(DIST, flat ? file : file.replace(/\.html$/, '/index.html'))
+  fs.mkdirSync(path.dirname(target), { recursive: true })
+  fs.writeFileSync(target, html)
+}
+
+function build() {
+  fs.rmSync(DIST, { recursive: true, force: true })
+  fs.mkdirSync(DIST, { recursive: true })
+
+  const writeups = loadWriteups()
+
+  for (const [file, { nav, title = '', description = '' }] of Object.entries(PAGES)) {
+    const html = render(`pages/${file}`, {
+      title: escapeHtml(title),
+      description: escapeHtml(description),
+      nav: navMarkup(nav),
+      writeups: writeups.map(writeupItem).join('\n            '),
+    })
+    writePage(file, html)
+  }
+
+  for (const writeup of writeups) {
+    const html = render('templates/writeup.html', {
+      title: `${escapeHtml(writeup.title)} - Kedar Vartak`,
+      description: escapeHtml(writeup.excerpt),
+      nav: navMarkup('/writeups'),
+      date: escapeHtml(writeup.date),
+      heading: escapeHtml(writeup.title),
+      excerpt: escapeHtml(writeup.excerpt),
+      content: renderMarkdown(writeup.content),
+    })
+    writePage(`writeups/${writeup.slug}.html`, html)
+  }
+
+  fs.cpSync(path.join(SRC, 'assets'), path.join(DIST, 'assets'), { recursive: true })
+  fs.cpSync(PUBLIC, DIST, { recursive: true })
+
+  console.log(`Built ${Object.keys(PAGES).length} pages and ${writeups.length} writeups into dist/`)
+}
+
+build()

@@ -1,0 +1,311 @@
+/* No scrolling anywhere: every page is exactly one screen. Content that is
+   taller than the screen is split into pages by pager.js.
+   Applies only when scripts run, so without them the site still scrolls. */
+
+@media screen {
+  .paged,
+  .paged body {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* ---------- Frame ---------------------------------------------- */
+
+  .paged .split-shell {
+    display: flex;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .paged .split-sidebar {
+    min-height: 0;
+    overflow: clip;
+    overflow-clip-margin: 8px; /* room for focus rings */
+  }
+
+  .paged .split-main {
+    gap: 1rem;
+    min-height: 0;
+    overflow: visible; /* .pager-view does the clipping */
+    padding-right: 0;
+  }
+
+  /* ---------- Paged content --------------------------------------- */
+
+  .pager-view {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    column-fill: auto;
+    column-gap: 3rem;
+    touch-action: pinch-zoom;
+  }
+
+  /* Everything fits on one page: spread it so the last line sits on the
+     bottom margin, level with where the page controls would be. */
+  .pager-view.is-single {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .pager {
+    flex: none;
+    margin-bottom: -0.35rem; /* cancels the buttons' padding */
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1.25rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    color: var(--subtle);
+  }
+  .pager[hidden] {
+    display: none;
+  }
+  .pager button {
+    padding: 0.35rem 0;
+    border: none;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+  }
+  .pager button:disabled {
+    color: var(--subtle);
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  /* Blocks split across pages more reliably than flex columns do. */
+  .pager-view :is(.markdown-flow, .markdown-list, .markdown-ordered-list, .writeups-list, .home-section),
+  .pager-view :is(.es-section, .es-section-body, .es-stack) {
+    display: block;
+  }
+  .pager-view > * + * {
+    margin-top: 3rem;
+  }
+  .pager-view .writeups-list > * + * {
+    margin-top: 3rem;
+  }
+  .pager-view .home-section > * + * {
+    margin-top: 2rem;
+  }
+  .pager-view .markdown-flow > * + * {
+    margin-top: 1.4rem;
+  }
+  .pager-view :is(.markdown-list, .markdown-ordered-list) > * + * {
+    margin-top: 0.85rem;
+  }
+  .pager-view :is(.es-section, .es-section-body, .es-stack) > * + * {
+    margin-top: 1rem;
+  }
+
+  .pager-view :is(.agent-card, .writeup-item, .home-highlight-item, .home-footer, .markdown-blockquote, .markdown-img, .mermaid-shell, li, tr),
+  .pager-view :is(.es-tool-card, .es-mini-card, .es-module-card, .es-callout, .es-pane) {
+    break-inside: avoid;
+  }
+  .pager-view :is(h1, h2, h3, .es-eyebrow, .es-code-label) {
+    break-after: avoid;
+  }
+  .pager-view p {
+    orphans: 2;
+    widows: 2;
+  }
+
+  /* Wide things wrap or shrink instead of scrolling sideways. */
+  .pager-view :is(.markdown-code-block, .es-pre) {
+    overflow: visible;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .pager-view :is(.markdown-table-wrap, .es-table-wrap, .es-code-shell) {
+    overflow: visible;
+  }
+  .pager-view :is(.markdown-table, .es-table) {
+    min-width: 0;
+  }
+  .pager-view :is(th, td, p, li, h1, h2, h3, code) {
+    overflow-wrap: anywhere;
+  }
+  .pager-view th {
+    white-space: normal;
+  }
+  .pager-view :is(.markdown-img, .markdown-img-inline) {
+    max-height: var(--page-height);
+    margin-inline: auto;
+  }
+  .pager-view .mermaid-shell {
+    overflow: hidden;
+  }
+  .pager-view .mermaid-shell svg {
+    min-width: 0;
+    max-height: calc(var(--page-height) - 2.25rem);
+    margin-inline: auto;
+  }
+
+  .paged .home-footer:has(.home-footer-links:empty) {
+    display: none;
+  }
+
+  /* ---------- Wide screens ---------------------------------------- */
+
+  @media (min-width: 1025px) {
+    /* Everything is sized in rem, so short windows scale down together. */
+    .paged {
+      font-size: clamp(13px, 1.9vh, 16px);
+    }
+    .paged .home-highlights-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(1rem, 2.4vh, 2rem) 2.5rem;
+    }
+    /* A step smaller, so home stays on one screen. */
+    .paged .home-paragraph {
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+    .paged .home-highlight-content {
+      font-size: 1.1rem;
+    }
+    /* The sidebar has to fit beside the content on short windows too. */
+    .paged .home-profile-img {
+      width: min(140px, 15.6vh);
+      height: min(140px, 15.6vh);
+    }
+    .paged .split-sidebar .home-intro .home-paragraph {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .paged .split-container {
+      height: calc(100% - 14vh);
+      max-height: 56rem; /* the shell centres it, so the margins stay equal */
+      padding-block: 0;
+    }
+    .pager-view .home-section-title + .agents-grid {
+      margin-top: 1.25rem;
+    }
+    /* On one page, the cards fill the frame down to the bottom margin. */
+    .is-single > .home-section:has(.agents-grid) {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      padding-bottom: 0.25rem; /* level with the last line on other pages */
+    }
+    .is-single .agents-grid {
+      flex: 1;
+    }
+    .pager-view > .home-intro ~ * {
+      margin-top: clamp(1.25rem, 3vh, 3rem);
+    }
+    .pager-view .home-section-title + .home-highlights-list {
+      margin-top: 1.25rem;
+    }
+  }
+
+  /* ---------- Narrow screens -------------------------------------- */
+
+  @media (max-width: 1024px) {
+    .paged .split-container {
+      height: 100%;
+      gap: 1.5rem;
+      padding-block: 1.5rem;
+    }
+    .paged .split-sidebar {
+      padding-bottom: 1rem;
+    }
+    .paged .split-main {
+      flex: 1;
+      height: auto;
+    }
+    .pager-view > * + * {
+      margin-top: 2rem;
+    }
+    .pager {
+      justify-content: space-between;
+    }
+    .pager {
+      margin-bottom: -0.6rem;
+    }
+    .pager button {
+      padding-block: 0.6rem;
+    }
+    .paged .home-footer {
+      flex-direction: row;
+    }
+  }
+
+  /* ---------- Easy Sanity docs ------------------------------------ */
+
+  .paged .es-page {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding-block: 3vh;
+  }
+  .paged .es-main {
+    height: 100%;
+  }
+  .paged .es-shell {
+    height: 100%;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .paged .docs-content-frame {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    min-height: 0;
+  }
+  .paged .es-nav {
+    position: static;
+    height: 100%;
+    min-height: 0;
+  }
+  .paged .es-nav-inner {
+    gap: 1vh;
+    padding: clamp(0.5rem, 1.6vh, 1rem) 1rem;
+  }
+  .paged .es-nav-sections {
+    overflow: hidden;
+    gap: clamp(3px, 1.3vh, 1.2rem);
+  }
+  .paged .es-nav-group {
+    gap: clamp(1px, 0.5vh, 0.55rem);
+  }
+  .paged .es-nav-links {
+    gap: 0;
+  }
+  .paged .es-nav-heading {
+    font-size: clamp(9px, 1.3vh, 11px);
+    line-height: 1.4;
+  }
+  .paged .es-nav-link {
+    padding-block: clamp(0px, 0.3vh, 0.28rem);
+    font-size: clamp(9px, 1.55vh, 13px);
+    line-height: 1.4;
+  }
+  .paged .es-nav-footer {
+    flex-flow: row wrap;
+    gap: 0.25rem 1rem;
+    padding-top: 1vh;
+    font-size: 12px;
+  }
+  .pager-view > .es-section ~ .es-section {
+    margin-top: 0;
+    break-before: column;
+  }
+  .pager-view > .es-hero + .es-section {
+    margin-top: 1rem;
+  }
+  .pager-view > .es-section {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}

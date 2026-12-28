@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    {{> head}}
+  </head>
+  <body>
+    <main class="split-shell">
+      <div class="split-container">
+        <aside class="split-sidebar">
+          {{nav}}
+          <div class="home-intro-sidebar">
+            <span class="writeup-date">{{date}}</span>
+            <h1 class="home-title">
+              {{heading}}
+            </h1>
+            <p class="home-lead">
+              {{excerpt}}
+            </p>
+          </div>
+        </aside>
+        <section class="split-main">
+          <article class="writeup-detail">
+            {{content}}
+          </article>
+          <footer class="home-footer">
+            <div class="home-footer-links">
+              <a class="inline-link" href="/writeups">all writeups</a>
+            </div>
+          </footer>
+        </section>
+      </div>
+    </main>
+
+    {{> scripts}}
+  </body>
+</html>

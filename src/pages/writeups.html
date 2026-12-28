@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    {{> head}}
+  </head>
+  <body>
+    <main class="split-shell">
+      <div class="split-container">
+        <aside class="split-sidebar">
+          {{nav}}
+          <div class="home-intro-sidebar">
+            <h1 class="home-title">Writeups</h1>
+            <p class="home-lead">Long-form posts on agent memory, systems design, and the software patterns worth caring about.</p>
+          </div>
+        </aside>
+        <section class="split-main">
+          <div class="writeups-list">
+            {{writeups}}
+          </div>
+        </section>
+      </div>
+    </main>
+
+    {{> scripts}}
+  </body>
+</html>

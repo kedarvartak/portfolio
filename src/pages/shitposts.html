@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    {{> head}}
+  </head>
+  <body>
+    <main class="split-shell">
+      <div class="split-container">
+        <aside class="split-sidebar">
+          {{nav}}
+          <div class="home-intro-sidebar">
+            <h1 class="home-title">Shitposts</h1>
+            <p class="home-lead">Short-form notes on software ownership, leverage, and shipping useful things.</p>
+          </div>
+        </aside>
+        <section class="split-main">
+          <div class="writeups-list">
+            <article class="writeup-item"><span class="writeup-date">may 23 2026</span><h2 class="writeup-title">im a father</h2><div class="writeup-content">I have 4 kids - Codex 1, Codex 2, Claude Code, and Gemini CLI.<br /><br />Codexes have a special knack for development, I love them for that. Claude Code is the smartest kid I have; it acts as an orchestrator over all my builds and decides almost everything - my favorite child. Gemini was a mistake, but it does small UI tasks fine I guess.<br /><br />I make &quot;use&quot; of all my kids. <strong>Multi Agent Memo</strong> was built as a shared brain in between these kids, so that they will know and acknowledge each other&#x27;s work.</div></article>
+            <article class="writeup-item"><span class="writeup-date">may 22 2026</span><h2 class="writeup-title">the frustration of cleaning garbage</h2><div class="writeup-content">A couple of months ago I invested in SanDisk, Seagate, and Western Digital. Thank God I did, storage has been booming, and it&#x27;s not gonna stop so soon.<br /><br />Doesn&#x27;t mean I should keep screenshotting my features to visually reference what I ship to LLMs. That&#x27;s a hassle for me to cleanup. <strong>Agent Vision</strong> is a solution exactly for this. Agent Vision connects your IDE to your browser via Chrome Development Protocol, not only giving your LLMs ability to view your browser environment, but also your network tab, console logs-it&#x27;s the entire deal.</div></article>
+            <article class="writeup-item"><span class="writeup-date">apr 15 2026</span><h2 class="writeup-title">the birth of easy sanity</h2><div class="writeup-content">I take complete ownership for the code I write inside and outside of work, which means testing every single flow takes a lot of time. Some flows are way too easy but have manual dependency since every single flow is browser based.<br /><br />This resulted in the birth of <strong>Easy Sanity</strong>. Easy Sanity is a simple MCP tool that you setup in your IDE, you write down your test flows in excruciating detail in plain English and an AI agent just pulls them off for you.<br /><br />Keeping shit simple, but useful.</div></article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    {{> scripts}}
+  </body>
+</html>
